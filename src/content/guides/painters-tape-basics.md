@@ -8,7 +8,7 @@ totalTime: "Depends on project and removal window"
 updated: 2026-08-27
 summary: "Apply tape to a clean, dry, cured surface; choose a product approved for that surface and duration; press down the paint-side edge; use thin coats near it; and remove it within the manufacturer's window. Tape helps with protection, but it cannot compensate for dirt, texture, or heavy paint buildup."
 supplies: [Painter's tape matched to the surface, 2–2½ inch angled brush, Clean dry cloth, Putty knife or application tool when approved, Sharp utility blade for carefully scoring bridged paint, Drop cloth]
-related: [how-to-paint-a-room, how-to-paint-trim-and-baseboards, how-to-use-a-paint-roller, room-painting-supply-checklist]
+related: [how-to-paint-a-room, how-to-paint-trim-and-baseboards, room-painting-supply-checklist, stencil-painting-for-beginners]
 recommendationSlots: [angled-cutting-brush]
 cardImage:
   src: "/images/article-guides/painters-tape-edge-comparison.jpg"

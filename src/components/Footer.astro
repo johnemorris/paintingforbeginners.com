@@ -1,11 +1,11 @@
 ---
-import { navigation, site } from "../data/site";
+import { navigation, secondaryNavigation, site } from "../data/site";
 import { buildMetadata } from "../data/build-metadata";
 ---
 <footer class="site-footer">
   <div class="wrap footer-grid">
     <div><strong>{site.name}</strong><p>Clear help for your first coat—and the next one.</p></div>
-    <nav aria-label="Project guides">{navigation.map((item) => <a href={item.href}>{item.label}</a>)}</nav>
+    <nav aria-label="Project guides">{[...navigation, ...secondaryNavigation].map((item) => <a href={item.href}>{item.label}</a>)}</nav>
     <nav aria-label="Site information">
       <a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/affiliate-disclosure/">Affiliate disclosure</a><a href="/accessibility/">Accessibility</a>
     </nav>

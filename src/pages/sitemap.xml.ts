@@ -2,7 +2,7 @@ import type { APIRoute } from "astro";
 import { getCollection } from "astro:content";
 import { site } from "../data/site";
 import { isPublishedGuide } from "../data/catalog";
-const staticRoutes = ["/", "/articles/", "/painting-basics/", "/painting-basics/plan-prepare/", "/home-painting/", "/furniture-projects/", "/canvas-painting/", "/supplies-tools/", "/apply-paint/", "/about/", "/affiliate-disclosure/"];
+const staticRoutes = ["/", "/articles/", "/painting-basics/", "/painting-basics/plan-prepare/", "/home-painting/", "/furniture-projects/", "/canvas-painting/", "/fun-projects/", "/supplies-tools/", "/apply-paint/", "/about/", "/affiliate-disclosure/"];
 const escape = (value: string) => value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
 export const GET: APIRoute = async () => {
   const guides = (await getCollection("guides")).filter((guide) => isPublishedGuide(guide) && !guide.data.noindex);

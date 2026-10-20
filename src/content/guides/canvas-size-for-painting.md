@@ -8,7 +8,7 @@ totalTime: "About 20 minutes"
 updated: 2026-08-25
 summary: "For a first acrylic painting, a canvas or panel around 8×10 to 12×16 inches is large enough to use normal brushstrokes but small enough to finish in a sitting or two. Match the shape to your subject and choose a size that fits your workspace comfortably."
 supplies: [Tape measure, Reference image or simple sketch, Painter's tape for testing proportions, Canvas panel or pre-primed stretched canvas]
-related: [acrylic-painting-for-beginners, painting-supplies-for-beginners, how-to-paint-a-simple-landscape]
+related: [acrylic-painting-for-beginners, how-to-paint-a-simple-landscape, how-to-frame-a-painting-or-canvas, how-to-hang-a-painting-or-canvas]
 cardImage:
   src: "/images/section-landings/canvas-start.jpg"
   alt: "Two modest blank canvases beside a limited acrylic painting setup."

@@ -1,5 +1,5 @@
 ---
-import { navigation, type NavigationKey } from "../data/site";
+import { navigation, secondaryNavigation, type NavigationKey } from "../data/site";
 
 interface Props { activeSection?: NavigationKey }
 const { activeSection } = Astro.props;
@@ -10,19 +10,54 @@ const { activeSection } = Astro.props;
       <span class="roller" aria-hidden="true"></span>
       <span><strong>Painting</strong><small>for Beginners</small></span>
     </a>
-    <nav class="desktop-nav" aria-label="Main navigation">
+    <nav class="desktop-nav" aria-label="Main navigation" data-primary-navigation>
       {navigation.map((item) => <a href={item.href} class:list={{ "is-active": item.key === activeSection }} aria-current={item.key === activeSection ? "page" : undefined}>{item.label}</a>)}
     </nav>
-    <details class="nav-shell">
-      <summary>Menu</summary>
-      <nav aria-label="Mobile navigation">
-        {navigation.map((item) => <a href={item.href} class:list={{ "is-active": item.key === activeSection }} aria-current={item.key === activeSection ? "page" : undefined}>{item.label}</a>)}
-      </nav>
-    </details>
+    <div class="header-actions">
+      <a class:list={["library-shortcut", { "is-active": activeSection === "articles" }]} href={secondaryNavigation[0].href} aria-label={secondaryNavigation[0].label} aria-current={activeSection === "articles" ? "page" : undefined}>Library</a>
+      <details class="search-shell">
+        <summary aria-label="Search guides" title="Search guides">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.8" cy="10.8" r="6.8" /><path d="m16 16 5 5" /></svg>
+        </summary>
+        <form action="/articles/" method="get" role="search">
+          <label for="site-search">Search painting guides</label>
+          <div class="search-row"><input id="site-search" name="query" type="search" placeholder="Try primer or acrylic" autocomplete="off" enterkeyhint="search" required /><button type="submit">Search</button></div>
+        </form>
+      </details>
+      <details class="nav-shell">
+        <summary>Menu</summary>
+        <nav aria-label="Mobile navigation" data-mobile-navigation>
+          {navigation.map((item) => <a href={item.href} class:list={{ "is-active": item.key === activeSection }} aria-current={item.key === activeSection ? "page" : undefined}>{item.label}</a>)}
+          {secondaryNavigation.map((item) => <a class:list={["secondary-link", { "is-active": item.key === activeSection }]} href={item.href} aria-current={item.key === activeSection ? "page" : undefined}>{item.label}</a>)}
+        </nav>
+      </details>
+    </div>
   </div>
 </header>
 <script>
   const mobileMenu = document.querySelector(".nav-shell");
+  const search = document.querySelector(".search-shell");
+
+  search?.addEventListener("toggle", () => {
+    if (!(search instanceof HTMLDetailsElement) || !search.open) return;
+    if (mobileMenu instanceof HTMLDetailsElement) mobileMenu.open = false;
+    search.querySelector("input")?.focus();
+  });
+
+  mobileMenu?.addEventListener("toggle", () => {
+    if (mobileMenu instanceof HTMLDetailsElement && mobileMenu.open && search instanceof HTMLDetailsElement) search.open = false;
+  });
+
+  search?.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape" || !(search instanceof HTMLDetailsElement) || !search.open) return;
+    event.preventDefault();
+    search.open = false;
+    search.querySelector("summary")?.focus();
+  });
+
+  document.addEventListener("pointerdown", (event) => {
+    if (search instanceof HTMLDetailsElement && search.open && event.target instanceof Node && !search.contains(event.target)) search.open = false;
+  });
 
   mobileMenu?.addEventListener("keydown", (event) => {
     if (event.key !== "Escape" || !(mobileMenu instanceof HTMLDetailsElement) || !mobileMenu.open) return;
@@ -33,7 +68,7 @@ const { activeSection } = Astro.props;
 </script>
 <style>
   .site-header { position: sticky; top: 0; z-index: 100; border-bottom: 1px solid var(--line); background: rgb(255 253 248); box-shadow: 0 3px 14px rgb(24 47 57 / .08); }
-  .header-inner { display: flex; min-height: 5rem; align-items: center; justify-content: space-between; gap: 2rem; }
+  .header-inner { display: flex; min-height: 5rem; align-items: center; justify-content: space-between; gap: clamp(.75rem, 2vw, 2rem); }
   .brand { display: inline-flex; align-items: center; gap: .7rem; color: var(--ink); line-height: .9; text-decoration: none; }
   .brand strong { display: block; font-size: 1.35rem; letter-spacing: -.035em; text-transform: uppercase; }
   .brand small { color: var(--teal-dark); font-family: var(--font-display); font-size: .95rem; font-style: italic; }
@@ -41,20 +76,36 @@ const { activeSection } = Astro.props;
   .roller::before { position: absolute; top: 0; left: .2rem; width: 1.55rem; height: 1.15rem; border: 3px solid var(--ink); border-radius: .2rem; background: var(--teal); content: ""; }
   .roller::after { position: absolute; top: 1.25rem; left: .92rem; width: .38rem; height: 1.35rem; border-radius: 0 0 .2rem .2rem; background: var(--ink); content: ""; }
   .nav-shell { display: none; }
-  nav { display: flex; align-items: center; gap: clamp(.8rem, 2vw, 1.7rem); }
-  nav a { position: relative; color: var(--ink); font-size: .86rem; font-weight: 750; text-decoration: none; }
+  .header-actions { position: relative; display: flex; align-items: center; gap: .65rem; }
+  .library-shortcut { color: var(--muted); font-size: .76rem; font-weight: 800; text-decoration: none; }
+  .library-shortcut:hover, .library-shortcut.is-active { color: var(--teal-dark); text-decoration: underline; }
+  .search-shell summary { display: grid; width: 2.7rem; height: 2.7rem; place-items: center; border: 2px solid transparent; border-radius: var(--radius-sm); color: var(--ink); cursor: pointer; list-style: none; }
+  .search-shell summary::-webkit-details-marker { display: none; }
+  .search-shell summary:hover, .search-shell[open] summary { border-color: var(--teal); color: var(--teal-dark); }
+  .search-shell form { position: absolute; top: calc(100% + 1rem); right: 0; width: min(21rem, calc(100vw - 2rem)); padding: var(--space-3); border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--paper); box-shadow: var(--shadow); }
+  .search-shell label { display: block; margin-bottom: .45rem; color: var(--ink-strong); font-size: .82rem; font-weight: 800; }
+  .search-row { display: flex; gap: .4rem; }
+  .search-row input { min-width: 0; width: 100%; min-height: 2.7rem; padding: .5rem .6rem; border: 1px solid var(--muted); border-radius: var(--radius-sm); background: white; color: var(--ink); }
+  .search-row button { padding-inline: .8rem; border: 1px solid var(--teal-dark); border-radius: var(--radius-sm); background: var(--teal-dark); color: white; cursor: pointer; font-weight: 800; }
+  .search-row button:hover { background: var(--ink-strong); }
+  nav { display: flex; align-items: center; gap: clamp(.55rem, 1.1vw, 1.15rem); }
+  nav a { position: relative; color: var(--ink); font-size: .8rem; font-weight: 750; text-decoration: none; }
   nav a:hover { color: var(--teal-dark); }
-  .brand:focus-visible, nav a:focus-visible, .nav-shell summary:focus-visible { outline: 3px solid var(--ochre); outline-offset: 4px; }
+  .brand:focus-visible, nav a:focus-visible, .nav-shell summary:focus-visible, .search-shell summary:focus-visible, .search-row input:focus-visible, .search-row button:focus-visible { outline: 3px solid var(--ochre); outline-offset: 3px; }
   .desktop-nav a.is-active { color: var(--teal-dark); }
   .desktop-nav a.is-active::after { position: absolute; right: 0; bottom: -.65rem; left: 0; height: 2px; background: var(--teal); content: ""; }
-  @media (max-width: 880px) {
-    .header-inner { min-height: 4.5rem; }
+  @media (max-width: 1180px) {
+    .header-inner { min-height: 4.5rem; gap: .5rem; }
     .desktop-nav { display: none; }
+    .library-shortcut { display: none; }
     .nav-shell { display: block; }
+    .search-shell form { top: calc(100% + .9rem); }
     .nav-shell summary { display: block; min-width: 3.25rem; padding: .55rem .7rem; border: 2px solid var(--ink); border-radius: var(--radius-sm); cursor: pointer; font-weight: 800; list-style: none; text-align: center; }
     .nav-shell[open] nav { display: flex; }
     nav { position: absolute; top: 100%; right: 0; left: 0; display: none; align-items: stretch; flex-direction: column; gap: 0; padding: .5rem 1rem 1rem; border-bottom: 1px solid var(--line); background: var(--paper); box-shadow: var(--shadow); }
     nav a { min-height: 2.8rem; padding: .8rem; border-bottom: 1px solid var(--line); }
+    nav a.secondary-link { margin-top: .45rem; border-top: 2px solid var(--line); }
     .nav-shell nav a.is-active { background: var(--blue-wash); color: var(--teal-dark); box-shadow: inset 3px 0 var(--teal); }
   }
+  @media (max-width: 380px) { .brand strong { font-size: 1.1rem; } .brand small { font-size: .82rem; } .header-actions { gap: .2rem; } }
 </style>

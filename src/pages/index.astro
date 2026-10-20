@@ -1,40 +1,46 @@
 ---
 import { getCollection } from "astro:content";
+import { Image } from "astro:assets";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import GuideList from "../components/GuideList.astro";
 import { categories, site } from "../data/site";
 import { isDiscoverableGuide, sortGuides } from "../data/catalog";
+import heroImage from "../assets/home-hero-beginner-painting.png";
 const guides = (await getCollection("guides")).filter(isDiscoverableGuide);
 const featured = sortGuides(guides.filter((guide) => guide.data.featured)).slice(0, 6);
-const paths = [
+const primaryPaths = [
   { key: "home", copy: "Walls, ceilings, trim, doors, and the order that keeps a room manageable." },
-  { key: "furniture", copy: "Wood, laminate, and everyday pieces that deserve a useful second life." },
+  { key: "furniture", copy: "Wood, laminate, veneer, and durable finishes for useful pieces." },
   { key: "canvas", copy: "Acrylic supplies, first-canvas skills, and projects made for practice." },
-  { key: "basics", copy: "Primer, preparation, coverage, drying, and the terms on the paint can." },
+  { key: "fun", copy: "Seasonal, decorative, and creative projects with real instructional paths." },
+] as const;
+const supportingPaths = [
+  { key: "basics", copy: "Preparation, coverage, drying, and paint fundamentals." },
+  { key: "supplies", copy: "Choose useful tools without overbuying." },
+  { key: "apply", copy: "Build control with brushes, rollers, spray, and stencils." },
 ] as const;
 ---
 <BaseLayout title={site.name} description={site.description}>
   <section class="hero">
-    <div class="hero-images" aria-hidden="true"><img src="/images/wall.jpg" alt="" /><img src="/images/chair.jpg" alt="" /><img src="/images/cabinet.jpg" alt="" /></div>
     <div class="wrap hero-content"><div><p class="eyebrow">Practical painting help, minus the intimidation</p><h1>Never painted it before?</h1><p class="start">Start here.</p><p class="lead">We show you what you need, what to skip, and what to do next—for rooms, furniture, everyday projects, and your first canvas.</p><div class="actions"><a class="button" href="/how-to-paint-a-room/">Paint your first room</a><a class="button secondary" href="/acrylic-painting-for-beginners/">Try a first canvas</a></div></div></div>
+    <Image class="hero-photo" src={heroImage} alt="A beginner painting a blue landscape on a small canvas at home" format="webp" widths={[640, 960, 1280, 1774]} sizes="100vw" loading="eager" fetchpriority="high" />
   </section>
-  <section class="section"><div class="wrap"><p class="eyebrow">Choose what you're painting</p><h2>Find the right place to begin</h2><div class="path-grid">{paths.map(({ key, copy }, index) => { const item = categories[key]; return <a class="path" href={item.href}><span>0{index + 1}</span><h3>{item.title}</h3><p>{copy}</p><strong>Explore guides →</strong></a>; })}</div></div></section>
+  <section class="section category-chooser" data-category-chooser><div class="wrap"><p class="eyebrow">Choose what you're painting</p><h2>Find the right place to begin</h2><div class="path-grid">{primaryPaths.map(({ key, copy }, index) => { const item = categories[key]; return <a class="path" href={item.href}><span>0{index + 1}</span><h3>{item.title}</h3><p>{copy}</p><strong>Explore guides →</strong></a>; })}</div><div class="supporting-paths"><div><p class="eyebrow">Build the skills around your project</p><h3>Need technique, supplies, or fundamentals?</h3></div><nav aria-label="Supporting painting guides">{supportingPaths.map(({ key, copy }) => { const item = categories[key]; return <a href={item.href}><strong>{item.title}</strong><span>{copy}</span></a>; })}</nav></div></div></section>
   <section class="section tint"><div class="wrap"><p class="eyebrow">The useful first steps</p><h2>Beginner guides that prevent rework</h2><p class="lead">Start with a complete project, or solve the preparation question that is holding you up.</p><GuideList guides={featured} /></div></section>
   <section class="section"><div class="wrap reassurance"><div><p class="eyebrow">If it already went wrong</p><h2>Most paint mistakes are fixable.</h2><p class="lead">Stop working the wet paint, let it dry, and diagnose the surface before adding another coat. Our guides explain why peeling, ridges, patchy color, and muddy acrylic mixtures happen.</p></div><a class="button" href="/surface-preparation-before-painting/">Check the surface first</a></div></section>
   <section class="supply-strip"><div class="wrap"><div><p class="eyebrow">Buy less, choose better</p><h2>Tools should solve a job—not fill a cart.</h2></div><p>Our supply lists explain what each item does before recommending anything to buy. There are currently no paid product links.</p><a class="button secondary" href="/supplies-tools/">Understand the tools</a></div></section>
 </BaseLayout>
 <style>
-  .hero { position: relative; min-height: 42rem; overflow: hidden; background: var(--blue-wash); isolation: isolate; }
-  .hero::after { position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg, rgb(8 34 51 / .92) 0 46%, rgb(8 34 51 / .5) 68%, transparent); content: ""; }
-  .hero-images { position: absolute; z-index: -2; inset: 0; display: grid; grid-template-columns: 1.7fr 1fr 1fr; gap: .25rem; }
-  .hero-images img { width: 100%; height: 100%; object-fit: cover; }
-  .hero-content { display: flex; min-height: 42rem; align-items: center; padding-block: var(--space-5); }
-  .hero-content > div { max-width: 42rem; color: white; }
-  .hero h1 { color: white; }
+  .hero { position: relative; min-height: 31rem; overflow: hidden; background: var(--ink-strong); isolation: isolate; }
+  .hero::before { position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg, rgb(8 34 51 / .96) 0%, rgb(8 34 51 / .87) 36%, rgb(8 34 51 / .22) 70%, transparent 100%); content: ""; }
+  .hero-photo { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 47%; }
+  .hero-content { display: flex; min-height: 31rem; align-items: center; padding-block: var(--space-4); }
+  .hero-content > div { max-width: 36rem; color: white; }
+  .hero h1 { max-width: 11ch; color: white; font-size: clamp(2.7rem, 4.5vw, 4.1rem); }
   .hero .eyebrow { color: #8fdee1; }
-  .hero .lead { color: #eef7f6; }
-  .start { margin: .2rem 0 var(--space-3); color: #ffd45e; font-family: var(--font-display); font-size: clamp(2.6rem, 7vw, 5rem); font-style: italic; font-weight: 700; line-height: 1; }
-  .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: var(--space-4); }
+  .hero .lead { max-width: 35rem; color: #eef7f6; font-size: 1.1rem; }
+  .start { margin: .1rem 0 var(--space-3); color: #ffd45e; font-family: var(--font-display); font-size: clamp(2.5rem, 4vw, 3.6rem); font-style: italic; font-weight: 700; line-height: 1; }
+  .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: var(--space-3); }
   .hero .secondary { border-color: white; color: white; }
   .path-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
   .path { min-height: 18rem; padding: var(--space-4); background: white; color: var(--ink); text-decoration: none; }
@@ -43,10 +49,18 @@ const paths = [
   .path h3 { margin-top: var(--space-4); font-family: var(--font-display); font-size: 1.65rem; }
   .path p { color: var(--muted); }
   .path strong { color: var(--teal-dark); }
+  .supporting-paths { display: grid; grid-template-columns: minmax(14rem, .7fr) minmax(0, 1.3fr); align-items: start; gap: var(--space-4); margin-top: var(--space-4); padding: var(--space-4); border: 1px solid var(--line); background: var(--blue-wash); }
+  .supporting-paths h3 { margin: 0; font-family: var(--font-display); font-size: 1.35rem; }
+  .supporting-paths nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2); }
+  .supporting-paths nav a { display: flex; min-height: 100%; flex-direction: column; padding: var(--space-3); border: 1px solid var(--line); border-radius: var(--radius-sm); background: white; color: var(--ink); text-decoration: none; }
+  .supporting-paths nav a:hover { border-color: var(--teal-dark); color: var(--teal-dark); }
+  .supporting-paths nav strong { color: inherit; }
+  .supporting-paths nav span { margin-top: .35rem; color: var(--muted); font-size: .82rem; line-height: 1.45; }
   .reassurance { display: flex; align-items: end; justify-content: space-between; gap: var(--space-5); }
   .supply-strip { padding-block: var(--space-5); background: var(--ochre); color: var(--ink-strong); }
   .supply-strip .wrap { display: grid; grid-template-columns: 1.2fr 1fr auto; align-items: center; gap: var(--space-5); }
   .supply-strip h2, .supply-strip p { margin: 0; }
-  @media (max-width: 900px) { .path-grid { grid-template-columns: 1fr 1fr; } .supply-strip .wrap { grid-template-columns: 1fr; gap: var(--space-3); } }
-  @media (max-width: 600px) { .hero, .hero-content { min-height: 39rem; } .hero::after { background: rgb(8 34 51 / .77); } .hero-images { grid-template-columns: 1fr 1fr; } .hero-images img:last-child { display: none; } .path-grid { grid-template-columns: 1fr; } .path { min-height: 0; } .reassurance { align-items: flex-start; flex-direction: column; } }
+  @media (max-width: 900px) { .hero::before { background: linear-gradient(90deg, rgb(8 34 51 / .98), rgb(8 34 51 / .88) 48%, rgb(8 34 51 / .3)); } .hero-photo { object-position: 63% center; } .path-grid { grid-template-columns: 1fr 1fr; } .supporting-paths { grid-template-columns: 1fr; } .supply-strip .wrap { grid-template-columns: 1fr; gap: var(--space-3); } }
+  @media (max-width: 700px) { .supporting-paths nav { grid-template-columns: 1fr; } }
+  @media (max-width: 600px) { .hero { display: flex; flex-direction: column; min-height: 0; } .hero::before { display: none; } .hero-content { min-height: 0; padding-block: 2rem; } .hero h1 { font-size: clamp(2.5rem, 11vw, 3.25rem); } .actions { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; } .actions .button { min-height: 3rem; padding: .45rem .55rem; font-size: .84rem; line-height: 1.25; text-align: center; } .hero-photo { position: relative; z-index: 0; height: 13rem; object-position: 72% 48%; } .path-grid { grid-template-columns: 1fr; } .path { min-height: 0; } .supporting-paths { padding: var(--space-3); } .reassurance { align-items: flex-start; flex-direction: column; } }
 </style>

@@ -1,16 +1,23 @@
 ---
 title: "Pumpkin Painting for Beginners"
 description: "Paint real or artificial pumpkins with suitable preparation, paint, simple designs, drying, optional protection, and practical ways to reduce peeling and smears."
-category: furniture
+category: fun
 difficulty: Easy
 activeTime: "30–90 minutes"
 totalTime: "Several hours including drying"
-updated: 2026-09-22
+updated: 2026-10-19
 summary: "Use a clean, dry, intact pumpkin; choose paint that suits a real rind or the material of an artificial pumpkin; apply thin coats; and let each layer dry. Sealing is optional indoors and will not preserve a real pumpkin indefinitely."
 supplies: [Intact real pumpkin or artificial craft pumpkin, Mild cleaning supplies, Water-based craft acrylic suitable for the surface, Soft brushes or cosmetic-style sponge, Palette and water, Table and clothing protection]
-related: [fall-painting-ideas-for-beginners, stencil-painting-for-beginners, how-many-coats-of-paint]
+related: [fall-painting-ideas-for-beginners, stencil-painting-for-beginners, reusable-seasonal-sign, how-many-coats-of-paint]
 ranking: 41
 resourceType: project
+hero:
+  src: "/images/fun-projects/pumpkin-design-gallery.jpg"
+  alt: "Illustrated gallery of ten painted pumpkins with faces, dots, stripes, leaves, flowers, ghosts, an initial, stars, a gradient, and geometric patterns."
+  caption: "Illustrated beginner design gallery. Each finish uses broad shapes, repeated marks, or a simple color transition rather than tiny detail."
+cardImage:
+  src: "/images/fun-projects/pumpkin-design-gallery.jpg"
+  alt: "Ten illustrated beginner-friendly painted pumpkin designs."
 ---
 
 Pumpkin painting replaces carving with surface decoration, but the surface still matters. A real pumpkin is a moist, perishable rind; an artificial pumpkin may be foam, plastic, papier-mâché, ceramic, or wood. Identify which one you have before choosing paint or primer.
@@ -37,12 +44,25 @@ Painted pumpkins are decorative, not food-contact items. Do not paint surfaces t
 
 ## Easy designs that work with the shape
 
-- **Color-blocked pumpkin:** paint alternating ribs in two colors.
-- **Dots and dashes:** repeat simple marks around each rib.
-- **Leaf silhouette:** place one large leaf on the front rather than many tiny details.
-- **Simple face:** use large shapes that remain readable across the curved surface.
-- **Name or initial:** lightly mark a centered guide, then paint with a small round brush.
-- **Stencil motif:** use a small flexible stencil and minimal paint.
+Use the illustrated gallery at the top of this guide to choose one visual system—large shapes, repeated marks, a single motif, or a controlled gradient—rather than combining all ten ideas.
+
+### Large-shape designs
+
+- **Friendly face:** use two curved eyes, one mouth, and optional cheek circles. Keep the expression readable from several feet away.
+- **Ghosts and bats:** paint two or three large white ghost shapes, let them dry, then add a few dark bats and small face marks.
+- **Name or initial:** center one large tested letter. Block it in with a flat brush before refining the outside edge.
+
+### Repeated-pattern designs
+
+- **Polka dots:** mark loose spacing first, then stamp or brush dots while turning the pumpkin by its base.
+- **Stripes:** use the natural ribs as guides and alternate two colors.
+- **Stars or geometric marks:** repeat one or two simple shapes, leaving visible orange between them.
+
+### Botanical and color designs
+
+- **Autumn branch:** paint one curved stem, add broad leaves, then use a few smaller accent marks.
+- **Flowers:** begin with large petal groups and add centers only after the petals dry.
+- **Gradient:** overlap two neighboring colors while they are workable, then stop before repeated brushing muddies the transition.
 
 ## Paint the pumpkin step by step
 
@@ -56,6 +76,34 @@ Painted pumpkins are decorative, not food-contact items. Do not paint surfaces t
 8. Leave the pumpkin undisturbed until the paint is dry enough to handle.
 
 Turn the pumpkin by its unpainted base rather than gripping wet sides. Avoid painting the stem or bottom on a real pumpkin; keeping natural openings and the stem area dry may reduce unnecessary moisture trapping, though it does not halt decay.
+
+## Three illustrated mini-projects
+
+<figure class="article-image--detail">
+  <img src="/images/fun-projects/pumpkin-mini-projects.jpg" alt="Three illustrated four-stage pumpkin projects showing teal polka dots, an autumn leaf branch, and white ghosts with navy bats." width="1536" height="1024" loading="lazy">
+  <figcaption>Illustrated step sequences, read left to right: place the largest shapes first, build thin layers, and add the smallest accents only after the main paint is dry.</figcaption>
+</figure>
+
+### Mini-project 1: evenly spaced polka dots
+
+1. Choose one dot size and make a paper spacing strip that fits roughly across one pumpkin rib.
+2. Place tiny removable guide marks in staggered rows; test the marking method underneath first.
+3. Load a round sponge or brush lightly and press straight onto the rind without twisting.
+4. Let the first visible side dry before turning the pumpkin to complete the back.
+
+### Mini-project 2: one autumn branch
+
+1. Paint a gently curved dark stem across the front third of the pumpkin.
+2. Add five to seven large leaf shapes, aiming their tips in slightly different directions.
+3. Let the leaves dry, then add a second warm color to only a few shapes.
+4. Finish with two or three berry dots; stop while open orange areas still frame the branch.
+
+### Mini-project 3: friendly ghosts and bats
+
+1. Block in two or three white ghost shapes with broad rounded tops and simple scalloped bases.
+2. Add a second thin white coat only where the orange still shows more than you want.
+3. When dry, paint tiny navy eyes and mouths, then place three or four broad bat silhouettes between the ghosts.
+4. Add a few white dots to connect the design without filling every gap.
 
 ## Stencils, sponges, and brushes
 

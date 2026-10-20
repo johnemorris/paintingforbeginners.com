@@ -13,6 +13,7 @@ export interface SectionTopic {
   image: SectionImage;
   guideIds: readonly string[];
   href?: string;
+  ctaLabel?: string;
 }
 
 export interface SectionLandingConfig {
@@ -116,8 +117,36 @@ export const sectionLandings: Record<CategoryKey, SectionLandingConfig> = {
       { id: "laminate", title: "Laminate", description: "Prepare a slick, nonporous wood-look surface so the new coating can grip.", image: { src: "/images/article-guides/furniture-surface-comparison.jpg", alt: "Solid wood, veneer, and laminate furniture surfaces compared side by side." }, guideIds: ["how-to-paint-laminate-furniture"] },
       { id: "veneer", title: "Veneer", description: "Protect the thin real-wood face while cleaning, repairing, and preparing it for paint.", image: { src: "/images/painting-basics/old-painted-chair-inspection.jpg", alt: "A person inspects the condition of an older furniture finish before painting." }, guideIds: ["can-you-paint-veneer-furniture"] },
     ] },
-    questions: { heading: "Common furniture and project questions", lead: "Identify the material first, then choose a durable finish or a manageable seasonal project.", guideIds: ["how-to-paint-laminate-furniture", "can-you-paint-veneer-furniture", "pumpkin-painting-for-beginners"] },
+    questions: { heading: "Common furniture and DIY questions", lead: "Identify the material first, then choose preparation and coating guidance that matches the surface.", guideIds: ["how-to-paint-laminate-furniture", "can-you-paint-veneer-furniture"] },
     actionBands: [{ kind: "kit", eyebrow: "Build a project kit", heading: "Choose tools for detail and durability", lead: "A small, surface-appropriate kit is more useful than a crowded collection of specialty products.", links: [{ href: "/supplies-tools/", label: "Supplies & tools" }, { href: "/paint-brush-vs-roller/", label: "Brush vs. roller" }, { href: "/do-you-need-primer/", label: "Primer basics" }, { href: "/surface-preparation-before-painting/", label: "Surface preparation" }] }],
+  },
+  fun: {
+    hero: {
+      src: "/images/fun-projects/fun-projects-hero.jpg",
+      alt: "Illustrated painted pumpkin, botanical canvas, limited-palette still life, and seasonal sign arranged on a navy craft table.",
+      heading: "Make a project you can finish",
+      lead: "Choose a seasonal, decorative, or skill-building project with a real instructional path, a manageable material list, and one clear technique to practice.",
+      caption: "Illustrated finished-project examples: a pumpkin, botanical silhouette, still life, and reusable sign.",
+    },
+    start: {
+      heading: "Featured complete tutorial: paint a pumpkin.",
+      lead: "Prepare a real or artificial pumpkin, choose compatible paint, build thin layers, allow drying time, and avoid the coating mistakes that cause smears or peeling.",
+      guideId: "pumpkin-painting-for-beginners",
+      cta: "Follow the pumpkin tutorial",
+      steps: [
+        { title: "Identify", description: "Know whether the pumpkin is real, foam, plastic, paper, ceramic, or wood." },
+        { title: "Prepare", description: "Clean and dry the surface without damaging it." },
+        { title: "Paint", description: "Build simple shapes with compatible paint in thin coats." },
+        { title: "Dry", description: "Let each layer set before handling or adding detail." },
+      ],
+    },
+    topics: {
+      heading: "Choose a creative route",
+      lead: "Every featured project below leads to a complete instructional process.",
+      groups: [],
+    },
+    questions: { heading: "", lead: "", guideIds: [] },
+    actionBands: [],
   },
   supplies: {
     hero: { src: "/images/section-landings/supplies-tools-hero.jpg", alt: "An organized beginner wall-painting kit arranged on a drop cloth.", heading: "A useful kit, without the clutter", lead: "Choose supplies by the surface and the job they need to do, then skip the extras until a real project gives you a reason to buy them.", caption: "A brush, roller, protection, and preparation tools cover most first rooms." },
@@ -138,7 +167,7 @@ export const sectionLandings: Record<CategoryKey, SectionLandingConfig> = {
       { id: "kit", title: "Build & Prepare", description: "Choose a useful surface size, a limited set of supplies, and the right ground.", image: { src: "/images/section-landings/canvas-start.jpg", alt: "A small acrylic painting kit arranged beside two blank canvases." }, guideIds: ["painting-supplies-for-beginners", "canvas-size-for-painting", "what-is-gesso-and-do-you-need-it-before-painting"] },
       { id: "paint-control", title: "Control Acrylic Paint", description: "Manage water, brush moisture, and working time before acrylic sets.", image: { src: "/images/article-guides/acrylic-water-consistency-comparison.jpg", alt: "Acrylic paint consistency compared at different amounts of added water." }, guideIds: ["can-you-add-water-to-acrylic-paint", "how-wet-should-acrylic-paint-brush-be"] },
       { id: "color", title: "Mix & Blend Color", description: "Use the color wheel, build smoother transitions, and keep mixtures clear instead of muddy.", image: { src: "/images/article-guides/acrylic-blending-sequence.jpg", alt: "A step-by-step acrylic blending sequence from separate colors to a smooth transition." }, guideIds: ["color-wheel-for-beginners", "how-to-blend-acrylic-paint", "why-do-acrylic-colors-turn-muddy"] },
-      { id: "make", title: "Make a Painting", description: "Turn a simple or seasonal subject into broad shapes and manageable layers.", image: { src: "/images/section-landings/canvas-project.jpg", alt: "A beginner adds broad sky shapes to a small acrylic landscape in progress." }, guideIds: ["how-to-paint-a-simple-landscape", "fall-painting-ideas-for-beginners"] },
+      { id: "make", title: "Make a Painting", description: "Turn a simple subject into broad shapes and manageable layers.", image: { src: "/images/section-landings/canvas-project.jpg", alt: "A beginner adds broad sky shapes to a small acrylic landscape in progress." }, guideIds: ["how-to-paint-a-simple-landscape"] },
       { id: "finish-display", title: "Finish & Display", description: "Decide whether to varnish, choose a frame, and hang finished art safely.", image: { src: "/images/section-landings/canvas-painting-hero.jpg", alt: "A finished beginner landscape displayed on a small canvas." }, guideIds: ["how-to-seal-an-acrylic-painting", "how-to-frame-a-painting-or-canvas", "how-to-hang-a-painting-or-canvas"] },
     ] },
     questions: { heading: "Common acrylic-paint questions", lead: "These focused guides solve the moisture, working-time, and mixing problems beginners meet at the palette.", guideIds: ["can-you-add-water-to-acrylic-paint", "how-wet-should-acrylic-paint-brush-be", "how-to-keep-acrylic-paint-wet-on-palette", "how-to-keep-acrylic-paint-from-drying-in-brushes", "why-do-acrylic-colors-turn-muddy"] },

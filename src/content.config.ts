@@ -7,7 +7,7 @@ const guides = defineCollection({
   schema: z.object({
     title: z.string(),
     description: z.string().min(80).max(180),
-    category: z.enum(["basics", "home", "furniture", "canvas", "supplies", "apply"]),
+    category: z.enum(["basics", "home", "furniture", "canvas", "fun", "supplies", "apply"]),
     topic: z.string().optional(),
     difficulty: z.enum(["Easy", "Moderate"]),
     activeTime: z.string(),
@@ -15,7 +15,7 @@ const guides = defineCollection({
     updated: z.coerce.date(),
     summary: z.string(),
     supplies: z.array(z.string()).min(2),
-    related: z.array(z.string()).default([]),
+    related: z.array(z.string()).max(4, "Choose no more than four explicitly curated related guides").refine((ids) => new Set(ids).size === ids.length, "Related guides must not contain duplicates").default([]),
     featured: z.boolean().default(false),
     role: z.enum(["pillar", "standard", "supporting"]).default("standard"),
     ranking: z.number().int().positive().default(999),
@@ -23,7 +23,7 @@ const guides = defineCollection({
     isArchived: z.boolean().default(false),
     movement: z.enum(["rising", "stable", "falling"]).default("stable"),
     lastReviewed: z.coerce.date().optional(),
-    resourceType: z.enum(["guide", "project", "printable"]).default("guide"),
+    resourceType: z.enum(["guide", "project", "inspiration", "printable"]).default("guide"),
     articleStyle: z.enum(["standard", "editorial"]).default("standard"),
     takeaways: z.array(z.string()).min(3).max(7).optional(),
     hero: z.object({
