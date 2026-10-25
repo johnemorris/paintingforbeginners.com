@@ -6,11 +6,12 @@ import Breadcrumbs from "../components/Breadcrumbs.astro";
 import EditorialGuideCard from "../components/EditorialGuideCard.astro";
 import InThisGuide from "../components/InThisGuide.astro";
 import Recommendations from "../components/Recommendations.astro";
+import VisualTutorial from "../components/VisualTutorial.astro";
 import { categories, site } from "../data/site";
 import { getRecommendations } from "../data/recommendations";
 
 const { entry, relatedGuides = [], headings = [] } = Astro.props;
-const { title, description, category, difficulty, activeTime, totalTime, updated, summary, supplies, hero, noindex, recommendationSlots, takeaways } = entry.data;
+const { title, description, category, difficulty, activeTime, totalTime, updated, summary, supplies, hero, noindex, recommendationSlots, takeaways, visualTutorial } = entry.data;
 const categoryInfo = categories[category];
 const topicInfo = "topics" in categoryInfo && entry.data.topic ? categoryInfo.topics.find((topic) => topic.id === entry.data.topic) : undefined;
 const breadcrumbs = [
@@ -21,6 +22,12 @@ const breadcrumbs = [
 const recommendationItems = getRecommendations(recommendationSlots);
 const isoDate = updated.toISOString();
 const inlineAdEligible = headings.length >= 6;
+const tocHeadings = visualTutorial ? [
+  { depth: 2, slug: "before-you-begin", text: "Before you begin" },
+  { depth: 2, slug: "painting-workshop", text: "Step-by-step workshop" },
+  { depth: 2, slug: "troubleshooting", text: "Troubleshooting" },
+  { depth: 2, slug: "beginner-variations", text: "Beginner variations" },
+] : headings;
 const schema = [
   { "@context": "https://schema.org", "@type": "Article", headline: title, description, dateModified: isoDate, image: hero ? `${site.url}${hero.src}` : undefined, mainEntityOfPage: `${site.url}/${entry.id}/`, publisher: { "@id": `${site.url}/#organization` } },
   { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
@@ -50,19 +57,21 @@ const schema = [
     </div>
   </header>
 
-  <div class="wrap article-shell">
-    <aside class="toc-column"><InThisGuide {headings} /></aside>
+  <div class:list={["wrap", "article-shell", { "has-visual-tutorial": visualTutorial }] }>
+    <aside class="toc-column"><InThisGuide headings={tocHeadings} /></aside>
     <div class="article-column">
       <aside class="quick-answer" aria-labelledby="quick-answer">
         <p class="eyebrow">Quick answer</p>
         <h2 id="quick-answer">What to know before you begin</h2>
         <p>{summary}</p>
       </aside>
-      <section class="supplies" aria-labelledby="supplies-heading">
-        <h2 id="supplies-heading">What you'll need</h2>
-        <ul>{supplies.map((item) => <li>{item}</li>)}</ul>
-        <p class="supply-note"><strong>Choose for the job:</strong> Use only the preparation, protection, and application supplies your surface and project require.</p>
-      </section>
+      {visualTutorial ? <VisualTutorial tutorial={visualTutorial} {supplies} /> : (
+        <section class="supplies" aria-labelledby="supplies-heading">
+          <h2 id="supplies-heading">What you'll need</h2>
+          <ul>{supplies.map((item) => <li>{item}</li>)}</ul>
+          <p class="supply-note"><strong>Choose for the job:</strong> Use only the preparation, protection, and application supplies your surface and project require.</p>
+        </section>
+      )}
       <article class="prose"><slot /></article>
       <AdSlot placement="article-inline" eligible={inlineAdEligible} />
       {takeaways && <aside class="takeaways" aria-labelledby="takeaways-heading"><p class="eyebrow">The bottom line</p><h2 id="takeaways-heading">Key takeaways</h2><ul>{takeaways.map((item) => <li>{item}</li>)}</ul></aside>}
@@ -101,6 +110,8 @@ const schema = [
   dt { color: var(--muted); font-size: .72rem; font-weight: 850; letter-spacing: .06em; text-transform: uppercase; }
   dd { margin: .1rem 0 0; color: var(--ink-strong); font-weight: 800; }
   .article-shell { position: relative; display: grid; grid-template-columns: minmax(0, var(--content)) 13.5rem; justify-content: start; gap: clamp(var(--space-4), 5vw, var(--space-6)); padding-block: var(--space-5) var(--space-6); }
+  .article-shell.has-visual-tutorial { grid-template-columns: minmax(0, 56rem) 13.5rem; gap: clamp(var(--space-3), 3vw, var(--space-5)); }
+  .has-visual-tutorial .quick-answer, .has-visual-tutorial .prose { max-width: var(--content); }
   .toc-column, .article-column { min-width: 0; }
   .article-column { grid-column: 1; grid-row: 1; }
   .toc-column { grid-column: 2; grid-row: 1; }
@@ -146,16 +157,28 @@ const schema = [
     .ad-rail { position: absolute; top: var(--space-5); left: calc(100% + var(--space-4)); display: block; width: 16rem; }
   }
   @media (max-width: 1100px) {
-    .article-hero-grid.has-hero { grid-template-columns: 1fr; }
-    .article-hero-grid > :global(.article-hero) { max-width: 46rem; }
     .article-shell { grid-template-columns: minmax(0, var(--content)); }
+    .article-shell.has-visual-tutorial { grid-template-columns: minmax(0, 56rem); }
     .toc-column { grid-column: 1; grid-row: 1; }
     .article-column { grid-column: 1; grid-row: 2; }
     .related-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
+  @media (max-width: 980px) {
+    .article-head { padding-bottom: var(--space-4); }
+    .article-hero-grid { gap: var(--space-3); margin-top: var(--space-3); }
+    .article-hero-grid.has-hero { grid-template-columns: 1fr; }
+    .article-hero-grid > :global(.article-hero) { max-width: 46rem; }
+    .article-title .eyebrow { margin-top: 0; }
+    .guide-meta { margin-top: var(--space-3); }
+  }
   @media (max-width: 620px) {
-    .guide-meta { grid-template-columns: 1fr; }
-    .guide-meta div { border-right: 0; border-bottom: 1px solid rgb(13 40 61 / .18); }
+    .article-head { padding-top: var(--space-2); }
+    .article-hero-grid { margin-top: var(--space-2); }
+    .article-title h1 { font-size: clamp(2.25rem, 10vw, 2.7rem); }
+    .guide-meta { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .guide-meta div { padding: var(--space-2) var(--space-1); }
+    .guide-meta dt { font-size: .62rem; line-height: 1.3; text-align: center; }
+    .guide-meta dd { font-size: .8rem; line-height: 1.35; text-align: center; }
     .supplies ul { columns: 1; }
     .prose :global(figure) { margin-inline: 0; }
     .prose :global(.project-choice-grid) { grid-template-columns: 1fr; margin-inline: 0; }

@@ -33,4 +33,7 @@ const caption = hero.caption ?? hero.attribution;
   .article-hero.editorial { margin: 0; }
   .article-hero.editorial img { height: clamp(18rem, 36vw, 30rem); border: .6rem solid white; border-radius: var(--radius); box-shadow: var(--shadow); }
   .article-hero.editorial figcaption { text-align: center; }
+  @media (max-width: 980px) {
+    .article-hero.editorial img { height: clamp(15rem, 36vw, 22rem); }
+  }
 </style>
