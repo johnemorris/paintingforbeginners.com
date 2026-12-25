@@ -1,0 +1,29 @@
+ M public/favicon.svg
+ M scripts/check-built-site.mjs
+ M src/components/ArticleHero.astro
+ M src/components/DiagnosticProblemCard.astro
+ M src/components/EditorialGuideCard.astro
+ M src/components/Footer.astro
+ M src/components/GuideCard.astro
+ M src/components/Header.astro
+ M src/components/InThisGuide.astro
+ M src/components/SectionActionBand.astro
+ M src/components/SectionQuestionLinks.astro
+ M src/components/SectionTopicCard.astro
+ M src/components/VisualTutorial.astro
+ M src/content.config.ts
+ M src/content/guides/limited-palette-still-life.md
+ M src/layouts/GuideLayout.astro
+ M src/layouts/SectionLandingLayout.astro
+ M src/layouts/StandardPageLayout.astro
+ M src/layouts/TopicLandingLayout.astro
+ M src/pages/articles/index.astro
+ M src/pages/fun-projects/index.astro
+ M src/pages/index.astro
+ M src/styles/global.css
+ M src/styles/tokens.css
+?? docs/content/limited-palette-still-life-media.md
+?? docs/design/
+?? prototypes/
+?? public/images/fun-projects/still-life-tutorial/
+?? sources/

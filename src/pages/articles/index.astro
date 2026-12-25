@@ -142,24 +142,24 @@ const groups = navigation.map((item) => {
 </script>
 
 <style>
-  .library-hero { padding: var(--space-4) 0 var(--space-6); background: linear-gradient(120deg, var(--blue-wash), var(--canvas)); }
+  .library-hero { padding: var(--space-4) 0 var(--space-6); background: var(--paper); }
   .library-hero .eyebrow { margin-top: var(--space-5); }
   .library-hero h1 { max-width: 12ch; }
   .library-controls { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(18rem, 1fr); gap: var(--space-3); padding: var(--space-4); border-radius: var(--radius); background: var(--ink-strong); color: white; }
   label { display: grid; gap: var(--space-1); font-size: .82rem; font-weight: 850; }
   input { width: 100%; min-height: 3rem; padding: .65rem .8rem; border: 2px solid transparent; border-radius: var(--radius-sm); background: white; color: var(--ink); }
-  input:focus-visible { border-color: var(--ochre); outline: 3px solid var(--ochre); outline-offset: 2px; }
+  input:focus-visible { border-color: var(--cobalt); outline: 3px solid var(--cobalt); outline-offset: 2px; }
   .library-filter { min-width: 0; }
   .filter-label { display: block; margin-bottom: var(--space-1); font-size: .82rem; font-weight: 850; }
   .filter-options { display: flex; flex-wrap: wrap; gap: .45rem; }
   .filter-options button { min-height: 2.5rem; padding: .45rem .65rem; border: 1px solid rgb(255 255 255 / .55); border-radius: 999px; background: transparent; color: white; cursor: pointer; font: inherit; font-size: .78rem; font-weight: 800; line-height: 1.15; }
   .filter-options button:hover { border-color: white; background: rgb(255 255 255 / .12); }
-  .filter-options button[aria-checked="true"] { border-color: var(--teal); background: var(--teal); color: var(--ink-strong); }
-  .filter-options button:focus-visible { outline: 3px solid var(--ochre); outline-offset: 3px; }
+  .filter-options button[aria-checked="true"] { border-color: var(--gold); background: var(--gold); color: var(--ink); }
+  .filter-options button:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
   .result-count { margin: var(--space-4) 0 var(--space-3); color: var(--muted); }
   .library-controls, .result-count, .library-index, .empty-state { max-width: 60rem; }
   .library-group { padding: var(--space-5) 0; }
-  .library-group + .library-group { border-top: .25rem solid var(--teal); }
+  .library-group + .library-group { border-top: 1px solid var(--line); }
   .library-group > header { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-3); margin-bottom: var(--space-3); }
   .library-group h2 { margin: 0; font-size: clamp(1.65rem, 3vw, 2.2rem); }
   .library-group header p { flex: 0 0 auto; margin: 0; color: var(--coral-dark); font-size: .76rem; font-weight: 850; letter-spacing: .07em; text-transform: uppercase; }

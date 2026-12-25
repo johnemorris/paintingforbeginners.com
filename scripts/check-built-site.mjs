@@ -15,6 +15,11 @@ await walk(root);
 
 const htmlFiles = files.filter((file) => file.pathname.endsWith(".html"));
 const failures = [];
+for (const file of files) {
+  if (/\/(?:prototypes|creative-exploration)\//.test(file.pathname.replace(root.pathname, "/"))) {
+    failures.push(`prototype artifact in production output: ${file.pathname.replace(root.pathname, "")}`);
+  }
+}
 const canonicalOwners = new Map();
 const sitemap = await readFile(new URL("sitemap.xml", root), "utf8");
 const homepage = await readFile(new URL("index.html", root), "utf8");
@@ -38,6 +43,9 @@ if (!statusHeaders.includes("/status") || !statusHeaders.includes("Content-Type:
 if (sitemap.includes("/status")) failures.push("status: endpoint must not appear in the sitemap");
 for (const file of htmlFiles) {
   const html = await readFile(file, "utf8");
+  if (/class="preview-bar"|Switch design concept|DESIGN STUDY|creative-exploration|(?:href|src)="\/(?:a1|live)\//.test(html)) {
+    failures.push(`${file.pathname.replace(root.pathname, "")}: development prototype code leaked into production`);
+  }
   const canonical = html.match(/rel="canonical" href="([^"]+)"/)?.[1];
   if (canonical) {
     const existingOwner = canonicalOwners.get(canonical);

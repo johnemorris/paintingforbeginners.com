@@ -1,66 +1,141 @@
 ---
-import { getCollection } from "astro:content";
-import { Image } from "astro:assets";
+import { getCollection, type CollectionEntry } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import EditorialGuideCard from "../components/EditorialGuideCard.astro";
 import GuideList from "../components/GuideList.astro";
-import { categories, site } from "../data/site";
+import { categories, navigation, site } from "../data/site";
 import { isDiscoverableGuide, sortGuides } from "../data/catalog";
-import heroImage from "../assets/home-hero-beginner-painting.png";
+
 const guides = (await getCollection("guides")).filter(isDiscoverableGuide);
+const byId = new Map(guides.map((guide) => [guide.id, guide]));
+function guideFor(id: string): CollectionEntry<"guides"> {
+  const guide = byId.get(id);
+  if (!guide) throw new Error(`Missing homepage guide "${id}"`);
+  return guide;
+}
+const stillLife = guideFor("limited-palette-still-life");
+const painting = stillLife.data.hero!;
+const projects = ["leaf-and-botanical-silhouette-painting", "limited-palette-still-life", "pumpkin-painting-for-beginners", "reusable-seasonal-sign"].map(guideFor);
 const featured = sortGuides(guides.filter((guide) => guide.data.featured)).slice(0, 6);
-const primaryPaths = [
-  { key: "home", copy: "Walls, ceilings, trim, doors, and the order that keeps a room manageable." },
-  { key: "furniture", copy: "Wood, laminate, veneer, and durable finishes for useful pieces." },
-  { key: "canvas", copy: "Acrylic supplies, first-canvas skills, and projects made for practice." },
-  { key: "fun", copy: "Seasonal, decorative, and creative projects with real instructional paths." },
-] as const;
-const supportingPaths = [
-  { key: "basics", copy: "Preparation, coverage, drying, and paint fundamentals." },
-  { key: "supplies", copy: "Choose useful tools without overbuying." },
-  { key: "apply", copy: "Build control with brushes, rollers, spray, and stencils." },
-] as const;
+const pathways = [
+  { title: "Your first canvas", ids: ["acrylic-painting-for-beginners", "color-wheel-for-beginners", "how-to-blend-acrylic-paint"] },
+  { title: "Your first room", ids: ["surface-preparation-before-painting", "how-to-paint-a-room", "paint-dry-recoat-cure-time"] },
+  { title: "Your first furniture project", ids: ["how-to-paint-wood-furniture", "can-you-paint-veneer-furniture", "how-to-paint-laminate-furniture"] },
+];
+const categoryImages = {
+  basics: "/images/painting-basics/preparation-tools.jpg", home: "/images/section-landings/home-painting-hero.jpg",
+  furniture: "/images/section-landings/furniture-hero.jpg", canvas: "/images/section-landings/canvas-painting-hero.jpg",
+  fun: "/images/fun-projects/pumpkin-design-gallery.jpg", supplies: "/images/section-landings/supplies-tools-hero.jpg",
+  apply: "/images/apply-paint/brush-loading-comparison.jpg",
+};
 ---
 <BaseLayout title={site.name} description={site.description}>
   <section class="hero">
-    <div class="wrap hero-content"><div><p class="eyebrow">Practical painting help, minus the intimidation</p><h1>Never painted it before?</h1><p class="start">Start here.</p><p class="lead">We show you what you need, what to skip, and what to do next—for rooms, furniture, everyday projects, and your first canvas.</p><div class="actions"><a class="button" href="/how-to-paint-a-room/">Paint your first room</a><a class="button secondary" href="/acrylic-painting-for-beginners/">Try a first canvas</a></div></div></div>
-    <Image class="hero-photo" src={heroImage} alt="A beginner painting a blue landscape on a small canvas at home" format="webp" widths={[640, 960, 1280, 1774]} sizes="100vw" loading="eager" fetchpriority="high" />
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Small projects. Big creative energy.</p>
+        <h1>A little paint.<br />A lot of<br /><em>possibility.</em></h1>
+        <p class="lead">Your first canvas is practice, not a test. Start with a few colors, follow a friendly guide, and make something that feels like you.</p>
+        <p class="hero-introduction">We show you what you need, what to skip, and what to do next—for rooms, furniture, everyday projects, and your first canvas.</p>
+        <div class="hero-actions"><a class="button" href="/limited-palette-still-life/">Paint your first still life <span aria-hidden="true">↗</span></a><a class="text-link" href="#start-here">Find your starting point</a></div>
+        <div class="color-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      </div>
+      <div class="hero-art">
+        <figure><a href="/limited-palette-still-life/"><img src={painting.src} alt={painting.alt} width="1536" height="1024" loading="eager" fetchpriority="high" /></a><figcaption><span>Your next “I made that.”</span><strong><a href="/limited-palette-still-life/">{stillLife.data.title}</a></strong><span>{stillLife.data.difficulty} · {stillLife.data.activeTime} <span aria-hidden="true">↗</span></span></figcaption></figure>
+        <a class="project-badge" href="/limited-palette-still-life/">3 paints.<br />6 stages.<small>Let’s do this <span aria-hidden="true">↗</span></small></a>
+      </div>
+    </div>
   </section>
-  <section class="section category-chooser" data-category-chooser><div class="wrap"><p class="eyebrow">Choose what you're painting</p><h2>Find the right place to begin</h2><div class="path-grid">{primaryPaths.map(({ key, copy }, index) => { const item = categories[key]; return <a class="path" href={item.href}><span>0{index + 1}</span><h3>{item.title}</h3><p>{copy}</p><strong>Explore guides →</strong></a>; })}</div><div class="supporting-paths"><div><p class="eyebrow">Build the skills around your project</p><h3>Need technique, supplies, or fundamentals?</h3></div><nav aria-label="Supporting painting guides">{supportingPaths.map(({ key, copy }) => { const item = categories[key]; return <a href={item.href}><strong>{item.title}</strong><span>{copy}</span></a>; })}</nav></div></div></section>
-  <section class="section tint"><div class="wrap"><p class="eyebrow">The useful first steps</p><h2>Beginner guides that prevent rework</h2><p class="lead">Start with a complete project, or solve the preparation question that is holding you up.</p><GuideList guides={featured} /></div></section>
+  <div class="encouragement"><div class="wrap"><span>Make a start</span><b aria-hidden="true">✳</b><span>Learn by making</span><b aria-hidden="true">✳</b><span>Keep it playful</span><b aria-hidden="true">✳</b><span>Find your colors</span></div></div>
+  <section class="section projects"><div class="wrap">
+    <div class="section-heading"><div><p class="eyebrow">Pick a project. Make it yours.</p><h2>Your next “I made that.”</h2></div><a class="text-link" href="/fun-projects/">All Fun Projects <span aria-hidden="true">↗</span></a></div>
+    <div class="project-grid">{projects.map((guide) => <EditorialGuideCard {guide} informativeImage />)}</div>
+  </div></section>
+  <section class="pathways" id="start-here"><div class="wrap pathway-panel">
+    <p class="eyebrow">A little direction goes a long way</p><h2>New here? Take it one brushstroke at a time.</h2>
+    <div class="pathway-grid">{pathways.map((path, index) => <article><span class="path-number">0{index + 1}</span><h3>{path.title}</h3><ol>{path.ids.map((id) => <li><a href={`/${id}/`}>{guideFor(id).data.title}<span aria-hidden="true">↗</span></a></li>)}</ol></article>)}</div>
+  </div></section>
+  <section class="section category-chooser" data-category-chooser><div class="wrap">
+    <p class="eyebrow">A surface for every idea</p><h2>What would you like to paint?</h2>
+    <div class="category-grid">{navigation.map(({ key }, index) => { const item = categories[key]; return <a class="category-card" href={item.href}><img src={categoryImages[key]} alt="" loading="lazy" width="1200" height="800" /><div><span class="eyebrow">0{index + 1}</span><h3>{item.title}</h3><p>{item.eyebrow}</p><span class="category-arrow" aria-hidden="true">↗</span></div></a>; })}</div>
+  </div></section>
+  <section class="section discovery"><div class="wrap">
+    <div class="section-heading"><div><p class="eyebrow">Good questions. Useful answers.</p><h2>A little know-how for your next idea.</h2></div><a class="text-link" href="/articles/">Explore the Article Library <span aria-hidden="true">↗</span></a></div>
+    <form class="library-search" action="/articles/" method="get" role="search"><label for="home-query">Search {guides.length} published guides</label><div><input id="home-query" name="query" type="search" required placeholder="Try acrylic, primer, or brush care" /><button class="button" type="submit">Find a guide <span aria-hidden="true">↗</span></button></div></form>
+    <h3 class="featured-heading">Beginner guides that prevent rework</h3><p class="lead">Start with a complete project, or solve the preparation question that is holding you up.</p><GuideList guides={featured} />
+  </div></section>
   <section class="section"><div class="wrap reassurance"><div><p class="eyebrow">If it already went wrong</p><h2>Most paint mistakes are fixable.</h2><p class="lead">Stop working the wet paint, let it dry, and diagnose the surface before adding another coat. Our guides explain why peeling, ridges, patchy color, and muddy acrylic mixtures happen.</p></div><a class="button" href="/surface-preparation-before-painting/">Check the surface first</a></div></section>
   <section class="supply-strip"><div class="wrap"><div><p class="eyebrow">Buy less, choose better</p><h2>Tools should solve a job—not fill a cart.</h2></div><p>Our supply lists explain what each item does before recommending anything to buy. There are currently no paid product links.</p><a class="button secondary" href="/supplies-tools/">Understand the tools</a></div></section>
 </BaseLayout>
 <style>
-  .hero { position: relative; min-height: 31rem; overflow: hidden; background: var(--ink-strong); isolation: isolate; }
-  .hero::before { position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg, rgb(8 34 51 / .96) 0%, rgb(8 34 51 / .87) 36%, rgb(8 34 51 / .22) 70%, transparent 100%); content: ""; }
-  .hero-photo { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 47%; }
-  .hero-content { display: flex; min-height: 31rem; align-items: center; padding-block: var(--space-4); }
-  .hero-content > div { max-width: 36rem; color: white; }
-  .hero h1 { max-width: 11ch; color: white; font-size: clamp(2.7rem, 4.5vw, 4.1rem); }
-  .hero .eyebrow { color: #8fdee1; }
-  .hero .lead { max-width: 35rem; color: #eef7f6; font-size: 1.1rem; }
-  .start { margin: .1rem 0 var(--space-3); color: #ffd45e; font-family: var(--font-display); font-size: clamp(2.5rem, 4vw, 3.6rem); font-style: italic; font-weight: 700; line-height: 1; }
-  .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: var(--space-3); }
-  .hero .secondary { border-color: white; color: white; }
-  .path-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
-  .path { min-height: 18rem; padding: var(--space-4); background: white; color: var(--ink); text-decoration: none; }
-  .path:hover { background: var(--blue-wash); color: var(--ink); }
-  .path span { color: var(--coral); font-size: .8rem; font-weight: 900; }
-  .path h3 { margin-top: var(--space-4); font-family: var(--font-display); font-size: 1.65rem; }
-  .path p { color: var(--muted); }
-  .path strong { color: var(--teal-dark); }
-  .supporting-paths { display: grid; grid-template-columns: minmax(14rem, .7fr) minmax(0, 1.3fr); align-items: start; gap: var(--space-4); margin-top: var(--space-4); padding: var(--space-4); border: 1px solid var(--line); background: var(--blue-wash); }
-  .supporting-paths h3 { margin: 0; font-family: var(--font-display); font-size: 1.35rem; }
-  .supporting-paths nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2); }
-  .supporting-paths nav a { display: flex; min-height: 100%; flex-direction: column; padding: var(--space-3); border: 1px solid var(--line); border-radius: var(--radius-sm); background: white; color: var(--ink); text-decoration: none; }
-  .supporting-paths nav a:hover { border-color: var(--teal-dark); color: var(--teal-dark); }
-  .supporting-paths nav strong { color: inherit; }
-  .supporting-paths nav span { margin-top: .35rem; color: var(--muted); font-size: .82rem; line-height: 1.45; }
+  .hero { padding: var(--space-5) 0 var(--space-6); }
+  .hero-grid { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); align-items: center; gap: clamp(2rem, 4vw, 3.5rem); }
+  .hero h1 { margin: var(--space-3) 0; font-size: clamp(3.5rem, 6.5vw, 6.3rem); line-height: .98; letter-spacing: -.06em; text-wrap: initial; }
+  .hero h1 em { color: var(--coral); font-style: normal; }
+  .hero .lead { max-width: 27rem; font-size: 1.02rem; }
+  .hero-introduction { max-width: 29rem; color: var(--muted); font-size: .87rem; }
+  .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); margin-top: var(--space-4); }
+  .text-link { font-size: .88rem; font-weight: 800; }
+  .color-dots { display: flex; gap: .5rem; margin-top: var(--space-4); }
+  .color-dots i { width: .95rem; height: .95rem; border-radius: 50%; background: var(--cobalt); }
+  .color-dots i:nth-child(2) { background: var(--coral); } .color-dots i:nth-child(3) { background: var(--gold); } .color-dots i:nth-child(4) { background: var(--ink); }
+  .hero-art { position: relative; min-width: 0; }
+  figure { margin: 0; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius-lg); }
+  figure img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: contain; }
+  figcaption { display: grid; grid-template-columns: 1fr auto; gap: .6rem; padding: var(--space-4); font-size: .75rem; line-height: 1.4; }
+  figcaption > span:first-child { grid-column: 1 / -1; color: var(--muted); font-size: .62rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+  figcaption strong { font-family: var(--font-display); font-size: 1.2rem; }
+  figcaption a { color: var(--ink); text-decoration: none; }
+  .project-badge { position: absolute; top: -1.2rem; right: -.5rem; display: flex; width: 7.4rem; height: 7.4rem; align-items: center; justify-content: center; flex-direction: column; border: 2px solid white; border-radius: 50%; background: var(--gold); color: var(--ink); font-size: 1.15rem; font-weight: 800; line-height: 1.2; text-align: center; text-decoration: none; transform: rotate(7deg); }
+  .project-badge:hover { color: var(--ink); background: var(--gold-light); } .project-badge small { margin-top: .5rem; font-size: .62rem; }
+  .encouragement { padding-block: 1.1rem; background: var(--gold); color: var(--ink); font-size: .78rem; font-weight: 800; }
+  .encouragement .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+  .encouragement b { font-size: 1.4rem; font-weight: 400; }
+  .section-heading { display: flex; align-items: end; justify-content: space-between; gap: var(--space-4); margin-bottom: var(--space-4); }
+  .section-heading h2 { margin: 0; }
+  .section-heading > a { flex-shrink: 0; }
+  .project-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-4); }
+  .project-grid :global(.editorial-card) { border: 0; border-radius: 0; box-shadow: none; overflow: visible; }
+  .project-grid :global(.card-image) { border-radius: var(--radius); }
+  .project-grid :global(.card-image img) { aspect-ratio: 1.15; }
+  .project-grid :global(.card-copy) { padding: var(--space-3) 0 0; }
+  .pathways { padding-inline: 1rem; }
+  .pathway-panel { padding: var(--space-6) var(--space-5); border-radius: 2.4rem; background: var(--cobalt); color: white; }
+  .pathway-panel .eyebrow, .pathway-panel h2, .pathway-panel h3 { color: white; }
+  .pathway-panel h2 { max-width: 48rem; margin: 0 0 var(--space-5); }
+  .pathway-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); }
+  .pathway-grid article + article { border-left: 1px solid #ffffff50; padding-left: var(--space-4); }
+  .path-number { color: var(--gold-light); font-size: 2rem; font-weight: 800; }
+  .pathway-grid h3 { margin: var(--space-3) 0; font-size: 1.4rem; }
+  .pathway-grid ol { margin: 0; padding: 0; list-style: none; }
+  .pathway-grid li + li { border-top: 1px solid #ffffff45; }
+  .pathway-grid a { display: flex; justify-content: space-between; gap: 1rem; padding-block: .85rem; color: white; font-size: .82rem; line-height: 1.45; text-decoration: none; }
+  .pathway-grid a:hover { text-decoration: underline; }
+  .category-chooser h2 { margin-top: 0; }
+  .category-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-3); }
+  .category-card { overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); color: var(--ink); text-decoration: none; }
+  .category-card:hover { color: var(--ink); border-color: var(--cobalt); }
+  .category-card img { width: 100%; height: auto; aspect-ratio: 1.9; object-fit: cover; }
+  .category-card > div { position: relative; padding: var(--space-3) var(--space-3) var(--space-4); }
+  .category-card .eyebrow { font-size: .65rem; }
+  .category-card h3 { margin: .5rem 0; font-size: 1.35rem; }
+  .category-card p { margin: 0; color: var(--muted); font-size: .78rem; }
+  .category-arrow { position: absolute; right: 1rem; bottom: .65rem; color: var(--coral); }
+  .discovery { background: var(--canvas); }
+  .library-search { margin: var(--space-4) 0 var(--space-5); }
+  .library-search label { display: block; margin-bottom: .75rem; font-size: .8rem; font-weight: 800; }
+  .library-search > div { display: flex; gap: var(--space-2); }
+  .library-search input { flex: 1; min-width: 0; min-height: 3rem; padding: .8rem 1rem; border: 1px solid #9fa5b0; border-radius: var(--radius-sm); color: var(--ink); background: white; }
+  .featured-heading { margin-top: 0; }
   .reassurance { display: flex; align-items: end; justify-content: space-between; gap: var(--space-5); }
-  .supply-strip { padding-block: var(--space-5); background: var(--ochre); color: var(--ink-strong); }
+  .supply-strip { padding-block: var(--space-5); background: var(--canvas); color: var(--ink); }
   .supply-strip .wrap { display: grid; grid-template-columns: 1.2fr 1fr auto; align-items: center; gap: var(--space-5); }
   .supply-strip h2, .supply-strip p { margin: 0; }
-  @media (max-width: 900px) { .hero::before { background: linear-gradient(90deg, rgb(8 34 51 / .98), rgb(8 34 51 / .88) 48%, rgb(8 34 51 / .3)); } .hero-photo { object-position: 63% center; } .path-grid { grid-template-columns: 1fr 1fr; } .supporting-paths { grid-template-columns: 1fr; } .supply-strip .wrap { grid-template-columns: 1fr; gap: var(--space-3); } }
-  @media (max-width: 700px) { .supporting-paths nav { grid-template-columns: 1fr; } }
-  @media (max-width: 600px) { .hero { display: flex; flex-direction: column; min-height: 0; } .hero::before { display: none; } .hero-content { min-height: 0; padding-block: 2rem; } .hero h1 { font-size: clamp(2.5rem, 11vw, 3.25rem); } .actions { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; } .actions .button { min-height: 3rem; padding: .45rem .55rem; font-size: .84rem; line-height: 1.25; text-align: center; } .hero-photo { position: relative; z-index: 0; height: 13rem; object-position: 72% 48%; } .path-grid { grid-template-columns: 1fr; } .path { min-height: 0; } .supporting-paths { padding: var(--space-3); } .reassurance { align-items: flex-start; flex-direction: column; } }
+  @media (max-width: 1050px) { .hero-grid { gap: 2rem; } .hero h1 { font-size: clamp(3rem, 7vw, 5rem); } figcaption { grid-template-columns: 1fr; } .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .category-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } .supply-strip .wrap { grid-template-columns: 1fr; gap: var(--space-3); } }
+  @media (max-width: 700px) {
+    .hero { padding-block: var(--space-4) var(--space-5); } .hero-grid { grid-template-columns: 1fr; gap: var(--space-5); } .hero h1 { font-size: clamp(3rem, 16.4vw, 4rem); } .hero .lead { font-size: 1rem; } .hero-actions { align-items: start; flex-direction: column; } .color-dots { display: none; } .project-badge { top: -1.2rem; right: -.3rem; width: 5.6rem; height: 5.6rem; font-size: .9rem; } .project-badge small { font-size: .5rem; } figcaption { padding: var(--space-3); gap: .4rem; }
+    .encouragement { font-size: .65rem; } .encouragement .wrap > :nth-last-child(-n+2) { display: none; } .encouragement b { font-size: 1.1rem; }
+    .section-heading { align-items: start; flex-direction: column; gap: var(--space-3); } .project-grid { grid-template-columns: 1fr; } .project-grid :global(.editorial-card) { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: var(--space-3); } .project-grid :global(.card-image img) { aspect-ratio: .85; height: 100%; } .project-grid :global(.card-copy) { padding: 0; } .project-grid :global(.card-meta) { font-size: .58rem; } .project-grid :global(.card-copy h3) { font-size: 1.35rem; } .project-grid :global(.card-copy p:not(.card-meta)) { font-size: .78rem; }
+    .pathway-panel { width: 100%; padding: var(--space-5) var(--space-4); border-radius: var(--radius-lg); } .pathway-grid { grid-template-columns: 1fr; gap: var(--space-4); } .pathway-grid article + article { border-left: 0; border-top: 1px solid #ffffff50; padding: var(--space-4) 0 0; } .pathway-grid h3 { margin-top: var(--space-2); } .category-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .category-card > div { padding-inline: var(--space-3); } .category-card h3 { font-size: 1.2rem; } .library-search > div { flex-direction: column; } .reassurance { align-items: start; flex-direction: column; }
+  }
 </style>

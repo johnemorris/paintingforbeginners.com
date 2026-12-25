@@ -1,0 +1,16 @@
+{
+  "origin": "http://127.0.0.1:4338",
+  "pageViewportChecks": 360,
+  "interactionWidths": [
+    1440,
+    1024,
+    832,
+    820,
+    768,
+    620,
+    390,
+    320
+  ],
+  "failures": 0,
+  "details": []
+}

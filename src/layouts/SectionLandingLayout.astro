@@ -84,24 +84,26 @@ if (questionGuides.length !== config.questions.guideIds.length) {
   </section>
 </BaseLayout>
 <style>
-  .section-hero { padding: var(--space-3) 0 var(--space-5); overflow: hidden; background: linear-gradient(125deg, var(--blue-wash), var(--canvas)); }
-  .hero-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(23rem, .85fr); align-items: center; gap: clamp(var(--space-4), 5vw, var(--space-6)); }
+  .section-hero { padding: var(--space-3) 0 var(--space-5); overflow: hidden; background: var(--paper); }
+  .hero-grid { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); align-items: center; gap: clamp(var(--space-4), 5vw, var(--space-6)); }
   .hero-copy .eyebrow { margin-top: var(--space-5); }
-  .hero-copy h1 { max-width: 12ch; }
+  .hero-copy h1 { max-width: 15ch; font-size: clamp(2.7rem, 5.4vw, 4.9rem); }
   .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); margin-top: var(--space-4); }
-  figure { width: 100%; max-width: 31rem; margin: var(--space-3) 0 0; justify-self: end; transform: rotate(1deg); }
-  figure img { width: 100%; height: auto; aspect-ratio: 4 / 3; border: .65rem solid white; border-radius: var(--radius); object-fit: cover; box-shadow: var(--shadow); }
+  figure { width: 100%; max-width: 40rem; margin: var(--space-3) 0 0; justify-self: end; transform: none; }
+  figure img { width: 100%; height: auto; aspect-ratio: 4 / 3; border: 1px solid var(--line); border-radius: var(--radius); object-fit: cover; box-shadow: none; }
   figure img[src^="/images/fun-projects/"] { aspect-ratio: 3 / 2; }
   figcaption { margin-top: .5rem; color: var(--muted); font-size: .8rem; text-align: center; }
-  .start-section { background: var(--ink-strong); color: white; }
-  .start-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(20rem, .9fr); align-items: center; gap: var(--space-6); }
+  .start-section { padding-block: 0; background: var(--paper); color: white; }
+  .start-grid { padding: var(--space-5); border-radius: 2rem; background: var(--cobalt); display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(20rem, .9fr); align-items: center; gap: var(--space-6); }
   .start-grid h2, .start-grid .lead { color: white; }
-  .start-grid .eyebrow { color: #76d2cf; }
+  .start-grid .button { background: var(--gold); border-color: var(--gold); color: var(--ink); }
+  .start-grid .button:hover { background: var(--gold-light); border-color: var(--gold-light); }
+  .start-grid .eyebrow { color: white; }
   ol { margin: 0; padding: 0; list-style: none; }
   ol li { display: grid; grid-template-columns: 3rem 1fr; gap: var(--space-2); padding: var(--space-3) 0; border-bottom: 1px solid rgb(255 255 255 / .18); }
-  ol li > span { color: #76d2cf; font-family: var(--font-display); font-size: 1.4rem; }
+  ol li > span { color: var(--gold-light); font-family: var(--font-display); font-size: 1.4rem; }
   ol strong { color: white; font-size: 1.08rem; }
-  ol p { margin: .15rem 0 0; color: #bfd0d6; }
+  ol p { margin: .15rem 0 0; color: white; }
   .section-heading { max-width: 48rem; margin-bottom: var(--space-5); }
   .section-heading h2 { margin-top: 0; }
   .topic-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; gap: var(--space-3); }
@@ -112,5 +114,5 @@ if (questionGuides.length !== config.questions.guideIds.length) {
   .library-link { flex: 0 0 auto; font-size: .88rem; font-weight: 800; text-align: center; }
   @media (max-width: 940px) { .topic-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 860px) { .hero-grid, .start-grid { grid-template-columns: 1fr; } .hero-copy h1 { max-width: 13ch; } .hero-grid figure { max-width: 32rem; justify-self: start; } .library-heading { align-items: flex-start; flex-direction: column; gap: var(--space-3); } }
-  @media (max-width: 620px) { .section-hero { padding-bottom: var(--space-4); } .topic-grid { grid-template-columns: 1fr; } .hero-grid figure { max-width: 100%; } }
+  @media (max-width: 620px) { .section-hero { padding-bottom: var(--space-4); } .topic-grid { grid-template-columns: 1fr; } .hero-grid figure { max-width: 100%; } .start-grid { padding: var(--space-4); border-radius: var(--radius-lg); gap: var(--space-4); } }
 </style>
