@@ -1,0 +1,120 @@
+01:56:40 [vite] Re-optimizing dependencies because vite config has changed
+01:56:40 [content] Syncing content
+01:56:40 [content] Synced content
+01:56:40 [types] Generated 306ms
+01:56:40 [build] output: "static"
+01:56:40 [build] mode: "static"
+01:56:40 [build] directory: /private/tmp/pfb-a1-baseline-20261119/dist/
+01:56:40 [build] Collecting build info...
+01:56:40 [build] ✓ Completed in 315ms.
+01:56:40 [build] Building static entrypoints...
+01:56:40 [vite] ✓ built in 160ms
+01:56:41 [vite] ✓ built in 97ms
+01:56:41 [build] Rearranging server assets...
+
+ generating static routes 
+01:56:41   ├─ /404.html (+13ms) 
+01:56:41   ├─ /about/index.html (+2ms) 
+01:56:41   ├─ /accessibility/index.html (+1ms) 
+01:56:41   ├─ /affiliate-disclosure/index.html (+1ms) 
+01:56:41   ├─ /apply-paint/index.html (+3ms) 
+01:56:41   ├─ /articles/index.html (+2ms) 
+01:56:41   ├─ /canvas-painting/index.html (+1ms) 
+01:56:41   ├─ /contact/index.html (+1ms) 
+01:56:41   ├─ /fun-projects/index.html (+1ms) 
+01:56:41   ├─ /furniture-projects/index.html (+1ms) 
+01:56:41   ├─ /home-painting/index.html (+1ms) 
+01:56:41   ├─ /painting-basics/plan-prepare/index.html (+1ms) 
+01:56:41   ├─ /painting-basics/index.html (+1ms) 
+01:56:41   ├─ /privacy/index.html (+1ms) 
+01:56:41   ├─ /robots.txt (+1ms) 
+01:56:41   ├─ /sitemap.xml (+1ms) 
+01:56:41   ├─ /status (+0ms) 
+01:56:41   ├─ /supplies-tools/index.html (+1ms) 
+01:56:41   ├─ /terms/index.html (+1ms) 
+01:56:41   ├─ /index.html (+5ms) 
+01:56:41   ├─ /acrylic-painting-for-beginners/index.html (+1ms) 
+01:56:41   ├─ /can-you-add-water-to-acrylic-paint/index.html (+1ms) 
+01:56:41   ├─ /can-you-paint-over-old-paint/index.html (+1ms) 
+01:56:41   ├─ /can-you-paint-veneer-furniture/index.html (+1ms) 
+01:56:41   ├─ /canvas-size-for-painting/index.html (+1ms) 
+01:56:41   ├─ /caulk-or-wood-filler-before-painting-trim/index.html (+1ms) 
+01:56:41   ├─ /color-wheel-for-beginners/index.html (+1ms) 
+01:56:41   ├─ /cut-in-before-or-after-rolling/index.html (+1ms) 
+01:56:41   ├─ /do-you-need-primer/index.html (+1ms) 
+01:56:41   ├─ /do-you-need-to-sand-before-painting/index.html (+1ms) 
+01:56:41   ├─ /fall-painting-ideas-for-beginners/index.html (+1ms) 
+01:56:41   ├─ /fix-roller-marks-and-patchy-paint/index.html (+0ms) 
+01:56:41   ├─ /how-do-i-know-if-i-put-on-enough-paint/index.html (+0ms) 
+01:56:41   ├─ /how-long-before-furniture-against-painted-wall/index.html (+0ms) 
+01:56:41   ├─ /how-many-coats-of-paint/index.html (+0ms) 
+01:56:41   ├─ /how-much-paint-do-i-need/index.html (+0ms) 
+01:56:41   ├─ /how-to-blend-acrylic-paint/index.html (+0ms) 
+01:56:41   ├─ /how-to-choose-roller-nap/index.html (+0ms) 
+01:56:41   ├─ /how-to-clean-paint-brushes-and-rollers/index.html (+1ms) 
+01:56:41   ├─ /how-to-cut-in-paint/index.html (+1ms) 
+01:56:41   ├─ /how-to-fix-brush-marks/index.html (+1ms) 
+01:56:41   ├─ /how-to-fix-larger-drywall-hole-before-painting/index.html (+1ms) 
+01:56:41   ├─ /how-to-fix-paint-drips-and-runs/index.html (+1ms) 
+01:56:41   ├─ /how-to-frame-a-painting-or-canvas/index.html (+0ms) 
+01:56:41   ├─ /how-to-hang-a-painting-or-canvas/index.html (+0ms) 
+01:56:41   ├─ /how-to-keep-a-wet-edge/index.html (+0ms) 
+01:56:41   ├─ /how-to-keep-acrylic-paint-from-drying-in-brushes/index.html (+1ms) 
+01:56:41   ├─ /how-to-keep-acrylic-paint-wet-on-palette/index.html (+0ms) 
+01:56:41   ├─ /how-to-load-a-paint-brush/index.html (+0ms) 
+01:56:41   ├─ /how-to-paint-a-ceiling/index.html (+1ms) 
+01:56:41   ├─ /how-to-paint-a-room/index.html (+1ms) 
+01:56:41   ├─ /how-to-paint-a-simple-landscape/index.html (+1ms) 
+01:56:41   ├─ /how-to-paint-an-interior-door/index.html (+1ms) 
+01:56:41   ├─ /how-to-paint-laminate-furniture/index.html (+1ms) 
+01:56:41   ├─ /how-to-paint-new-drywall/index.html (+1ms) 
+01:56:41   ├─ /how-to-paint-trim-and-baseboards/index.html (+1ms) 
+01:56:41   ├─ /how-to-paint-wood-furniture/index.html (+1ms) 
+01:56:41   ├─ /how-to-seal-an-acrylic-painting/index.html (+1ms) 
+01:56:41   ├─ /how-to-start-painting/index.html (+0ms) 
+01:56:41   ├─ /how-to-store-leftover-paint/index.html (+1ms) 
+01:56:41   ├─ /how-to-store-paint-brushes-and-rollers-between-coats/index.html (+1ms) 
+01:56:41   ├─ /how-to-use-a-paint-roller/index.html (+0ms) 
+01:56:41   ├─ /how-to-use-spray-paint-without-drips-runs-or-uneven-coverage/index.html (+0ms) 
+01:56:41   ├─ /how-wet-should-acrylic-paint-brush-be/index.html (+0ms) 
+01:56:41   ├─ /leaf-and-botanical-silhouette-painting/index.html (+1ms) 
+01:56:41   ├─ /limited-palette-still-life/index.html (+1ms) 
+01:56:41   ├─ /paint-and-primer-in-one-do-you-still-need-primer/index.html (+0ms) 
+01:56:41   ├─ /paint-brush-vs-roller/index.html (+1ms) 
+01:56:41   ├─ /paint-dry-recoat-cure-time/index.html (+1ms) 
+01:56:41   ├─ /paint-finish-guide/index.html (+1ms) 
+01:56:41   ├─ /painters-tape-basics/index.html (+0ms) 
+01:56:41   ├─ /painting-ideas-for-beginners/index.html (+1ms) 
+01:56:41   ├─ /painting-solid-oak-kitchen-cabinets/index.html (+0ms) 
+01:56:41   ├─ /painting-supplies-for-beginners/index.html (+0ms) 
+01:56:41   ├─ /patch-nail-holes-and-small-drywall-damage/index.html (+0ms) 
+01:56:41   ├─ /pumpkin-painting-for-beginners/index.html (+1ms) 
+01:56:41   ├─ /reusable-seasonal-sign/index.html (+0ms) 
+01:56:41   ├─ /room-painting-supply-checklist/index.html (+0ms) 
+01:56:41   ├─ /should-you-clean-walls-before-painting/index.html (+1ms) 
+01:56:41   ├─ /should-you-go-back-over-wet-paint/index.html (+0ms) 
+01:56:41   ├─ /should-you-sand-between-coats-of-paint/index.html (+0ms) 
+01:56:41   ├─ /stencil-painting-for-beginners/index.html (+0ms) 
+01:56:41   ├─ /surface-preparation-before-painting/index.html (+0ms) 
+01:56:41   ├─ /what-gaps-should-you-caulk-before-painting/index.html (+0ms) 
+01:56:41   ├─ /what-is-gesso-and-do-you-need-it-before-painting/index.html (+0ms) 
+01:56:41   ├─ /what-is-painting/index.html (+1ms) 
+01:56:41   ├─ /why-do-acrylic-colors-turn-muddy/index.html (+0ms) 
+01:56:41   ├─ /why-do-cut-in-edges-look-different/index.html (+1ms) 
+01:56:41   ├─ /why-does-paint-look-shiny-or-dull-in-spots/index.html (+0ms) 
+01:56:41   ├─ /why-does-touch-up-paint-show/index.html (+0ms) 
+01:56:41   ├─ /why-is-my-paint-roller-splattering/index.html (+0ms) 
+01:56:41   ├─ /why-is-paint-peeling-or-bubbling/index.html (+0ms) 
+01:56:41   ├─ /why-isnt-my-paint-covering-old-color/index.html (+0ms) 
+01:56:41 ✓ Completed in 99ms.
+
+ generating optimized images 
+01:56:41   ▶ /_astro/home-hero-beginner-painting.B7LG1gHw_Z26vdPu.webp (reused cache entry) (+1ms) (1/4)
+01:56:41   ▶ /_astro/home-hero-beginner-painting.B7LG1gHw_1G87k5.webp (reused cache entry) (+1ms) (2/4)
+01:56:41   ▶ /_astro/home-hero-beginner-painting.B7LG1gHw_Z1FoJSi.webp (reused cache entry) (+0ms) (3/4)
+01:56:41   ▶ /_astro/home-hero-beginner-painting.B7LG1gHw_N1WbP.webp (reused cache entry) (+1ms) (4/4)
+01:56:41 ✓ Completed in 3ms.
+
+01:56:41 [build] ✓ Completed in 373ms.
+01:56:41 [build] 90 page(s) built in 689ms
+01:56:41 [build] Complete!

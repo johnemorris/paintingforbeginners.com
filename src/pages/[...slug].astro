@@ -1,15 +1,22 @@
 ---
 import { getCollection, render } from "astro:content";
 import GuideLayout from "../layouts/GuideLayout.astro";
-import { isPublishedGuide } from "../data/catalog";
+import { isDiscoverableGuide, isPublishedGuide } from "../data/catalog";
 
 export async function getStaticPaths() {
   const guides = (await getCollection("guides")).filter(isPublishedGuide);
-  return guides.map((entry) => ({ params: { slug: entry.id }, props: { entry, guides } }));
+  return guides.map((entry) => ({ params: { slug: entry.id } }));
 }
 
-const { entry, guides } = Astro.props;
+const guides = await getCollection("guides");
+const entry = guides.find((candidate) => candidate.id === Astro.params.slug && isPublishedGuide(candidate));
+if (!entry) throw new Error(`Missing published guide "${Astro.params.slug ?? ""}"`);
+
 const { Content, headings } = await render(entry);
-const relatedGuides = entry.data.related.map((id) => guides.find((guide) => guide.id === id)).filter(Boolean);
+const relatedGuides = entry.data.related.map((id) => {
+  const guide = guides.find((candidate) => candidate.id === id && isDiscoverableGuide(candidate));
+  if (!guide) throw new Error(`Missing discoverable related guide "${id}" referenced by "${entry.id}"`);
+  return guide;
+});
 ---
 <GuideLayout {entry} {relatedGuides} {headings}><Content /></GuideLayout>

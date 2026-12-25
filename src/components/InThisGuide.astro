@@ -5,7 +5,7 @@ const sections = headings.filter((heading) => heading.depth === 2);
 ---
 {sections.length > 2 && <details class="guide-toc" open><summary>In this guide</summary><nav aria-label="In this guide"><ol>{sections.map((heading) => <li><a href={`#${heading.slug}`}>{heading.text}</a></li>)}</ol></nav></details>}
 <style>
-  .guide-toc { position: sticky; top: var(--space-3); padding: var(--space-3); border-top: .3rem solid var(--teal); border-radius: var(--radius-sm); background: white; box-shadow: var(--shadow-soft); }
+  .guide-toc { position: sticky; top: 7rem; padding: var(--space-3); border: 1px solid var(--line); border-top: .3rem solid var(--gold); border-radius: var(--radius-sm); background: white; box-shadow: none; }
   summary { color: var(--ink-strong); font-family: var(--font-display); font-size: 1.2rem; font-weight: 800; cursor: pointer; list-style: none; }
   summary::-webkit-details-marker { display: none; }
   nav { margin-top: var(--space-2); }

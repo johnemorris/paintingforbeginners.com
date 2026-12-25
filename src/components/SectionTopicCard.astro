@@ -8,12 +8,13 @@ interface Props {
   image: SectionImage;
   guides: CollectionEntry<"guides">[];
   href?: string;
+  ctaLabel?: string;
 }
 
-const { title, description, image, guides, href } = Astro.props;
+const { title, description, image, guides, href, ctaLabel: suppliedCtaLabel } = Astro.props;
 const representativeGuides = guides.slice(0, 3);
 const ctaHref = href ?? `/${guides[0].id}/`;
-const ctaLabel = href ? `Explore all ${guides.length} ${guides.length === 1 ? "guide" : "guides"}` : guides.length === 1 ? "Read the guide" : "Start with a guide";
+const ctaLabel = suppliedCtaLabel ?? (href ? `Explore all ${guides.length} ${guides.length === 1 ? "guide" : "guides"}` : guides.length === 1 ? "Read the guide" : "Start with a guide");
 ---
 <article class="topic-card">
   <div class="topic-image"><img src={image.src} alt={image.alt} loading="lazy" width="1200" height="800" /></div>
@@ -25,7 +26,7 @@ const ctaLabel = href ? `Explore all ${guides.length} ${guides.length === 1 ? "g
   </div>
 </article>
 <style>
-  .topic-card { display: flex; min-width: 0; min-height: 100%; flex-direction: column; overflow: hidden; border-radius: var(--radius); background: white; box-shadow: var(--shadow-soft); }
+  .topic-card { display: flex; min-width: 0; min-height: 100%; flex-direction: column; overflow: hidden; border-radius: var(--radius); border: 1px solid var(--line); background: white; }
   .topic-image img { width: 100%; height: auto; aspect-ratio: 2.35 / 1; object-fit: cover; }
   .topic-copy { display: flex; flex: 1; flex-direction: column; padding: var(--space-3); }
   h3 { margin: 0 0 var(--space-2); font-family: var(--font-display); font-size: 1.35rem; }

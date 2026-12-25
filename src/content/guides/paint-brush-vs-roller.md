@@ -8,7 +8,7 @@ totalTime: "About 20 minutes"
 updated: 2026-08-26
 summary: "Choose by area, control, and shape: brushes handle edges and detail, rollers cover broad surfaces, and spraying reaches awkward forms when masking and overspray control are practical. Many projects use more than one applicator."
 supplies: [Paint product directions, Surface measurements, Brush suited to the coating, Roller and cover matched to texture, Spray applicator when appropriate, Masking and surface protection]
-related: [how-to-choose-roller-nap, how-to-load-a-paint-brush, how-to-use-a-paint-roller, how-to-use-spray-paint-without-drips-runs-or-uneven-coverage, room-painting-supply-checklist]
+related: [how-to-choose-roller-nap, how-to-load-a-paint-brush, how-to-use-a-paint-roller, how-to-use-spray-paint-without-drips-runs-or-uneven-coverage]
 recommendationSlots: [angled-cutting-brush, nine-inch-roller-frame]
 cardImage:
   src: "/images/article-guides/application-tool-comparison.jpg"

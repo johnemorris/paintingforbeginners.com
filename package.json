@@ -10,6 +10,7 @@
     "prebuild": "node scripts/generate-redirects.mjs",
     "build": "astro build",
     "postbuild": "node scripts/check-built-site.mjs",
+    "check:dev-routes": "node scripts/check-dev-site.mjs",
     "check:redirects": "node scripts/generate-redirects.mjs",
     "preview": "astro preview",
     "astro": "astro"

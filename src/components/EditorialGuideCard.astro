@@ -15,13 +15,13 @@ const image = suppliedImage ?? guide.data.hero ?? guide.data.cardImage;
   </div>
 </article>
 <style>
-  .editorial-card { display: flex; min-height: 100%; flex-direction: column; overflow: hidden; border-radius: var(--radius); background: white; box-shadow: var(--shadow-soft); }
-  .text-only { border-top: .35rem solid var(--teal); }
+  .editorial-card { display: flex; min-height: 100%; flex-direction: column; overflow: hidden; border-radius: var(--radius); border: 1px solid var(--line); background: white; }
+  .text-only { border-top: .2rem solid var(--gold); }
   .card-image { display: block; overflow: hidden; background: var(--blue-wash); }
   img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; transition: transform .25s ease; }
   .card-image:hover img { transform: scale(1.025); }
   .card-copy { display: flex; flex: 1; flex-direction: column; padding: var(--space-3); }
-  .card-meta { margin: 0 0 var(--space-1); color: var(--coral-dark); font-size: .72rem; font-weight: 850; letter-spacing: .08em; text-transform: uppercase; }
+  .card-meta { margin: 0 0 var(--space-1); color: var(--muted); font-size: .72rem; font-weight: 850; letter-spacing: .08em; text-transform: uppercase; }
   h3 { margin: 0 0 var(--space-2); font-family: var(--font-display); font-size: 1.28rem; }
   h3 a { color: var(--ink-strong); text-decoration: none; }
   h3 a:hover { color: var(--teal-dark); text-decoration: underline; }

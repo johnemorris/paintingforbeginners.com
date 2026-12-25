@@ -1,0 +1,60 @@
+---
+import { getCollection, type CollectionEntry } from "astro:content";
+import SectionLandingLayout from "../../layouts/SectionLandingLayout.astro";
+import EditorialGuideCard from "../../components/EditorialGuideCard.astro";
+import { isDiscoverableGuide } from "../../data/catalog";
+
+const guides = (await getCollection("guides")).filter(isDiscoverableGuide);
+const guideById = new Map(guides.map((guide) => [guide.id, guide]));
+const featuredProjects = [
+  { id: "leaf-and-botanical-silhouette-painting" },
+  { id: "limited-palette-still-life" },
+  { id: "reusable-seasonal-sign" },
+  { id: "how-to-paint-a-simple-landscape", image: { src: "/images/section-landings/canvas-painting-hero.jpg", alt: "A finished beginner acrylic landscape on a small easel." } },
+].map(({ id, image }) => {
+  const guide = guideById.get(id);
+  if (!guide) throw new Error(`Missing featured Fun Projects guide "${id}"`);
+  return { guide, image } as { guide: CollectionEntry<"guides">; image?: { src: string; alt: string } };
+});
+---
+<SectionLandingLayout category="fun">
+  <section slot="after-topics" class="section project-gallery-section" aria-labelledby="project-gallery-heading">
+    <div class="wrap">
+      <div class="gallery-heading">
+        <div>
+          <p class="eyebrow">Choose your next project</p>
+          <h2 id="project-gallery-heading">Finished ideas with complete instructions</h2>
+          <p class="lead">Pick by the result you want and the skill you want to practice. Every card opens a substantial tutorial, not an empty project suggestion.</p>
+        </div>
+        <a class="button secondary" href="/fall-painting-ideas-for-beginners/">Browse fall project ideas</a>
+      </div>
+      <div class="project-grid">{featuredProjects.map(({ guide, image }) => <EditorialGuideCard {guide} {image} informativeImage />)}</div>
+      <aside class="inspiration-callout">
+        <img src="/images/fun-projects/pumpkin-design-gallery.jpg" alt="Ten illustrated beginner-friendly painted pumpkin designs." width="1536" height="1024" loading="lazy" />
+        <div>
+          <p class="eyebrow">Need help choosing?</p>
+          <h3>Compare seasonal ideas before opening the paint</h3>
+          <p>The fall project selector shows the finished result, the skill each project teaches, and whether the destination is a complete tutorial or an adaptation.</p>
+          <a href="/fall-painting-ideas-for-beginners/">Open the visual project selector <span aria-hidden="true">→</span></a>
+        </div>
+      </aside>
+    </div>
+  </section>
+</SectionLandingLayout>
+
+<style>
+  .project-gallery-section { background: var(--canvas); }
+  .gallery-heading { display: flex; align-items: end; justify-content: space-between; gap: var(--space-5); margin-bottom: var(--space-5); }
+  .gallery-heading > div { max-width: 48rem; }
+  .gallery-heading h2 { margin-top: 0; }
+  .gallery-heading .button { flex: 0 0 auto; }
+  .project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
+  .inspiration-callout { display: grid; grid-template-columns: minmax(18rem, .9fr) minmax(0, 1.1fr); align-items: center; gap: var(--space-5); margin-top: var(--space-5); overflow: hidden; border-radius: var(--radius-lg); background: var(--ink-strong); color: white; box-shadow: var(--shadow); }
+  .inspiration-callout img { width: 100%; height: 100%; min-height: 18rem; object-fit: cover; }
+  .inspiration-callout div { padding: var(--space-4) var(--space-5) var(--space-4) 0; }
+  .inspiration-callout .eyebrow { color: var(--gold-light); }
+  .inspiration-callout h3 { margin-top: 0; color: white; font-family: var(--font-display); font-size: clamp(1.6rem, 3vw, 2.25rem); }
+  .inspiration-callout p:not(.eyebrow) { color: white; }
+  .inspiration-callout a { color: white; font-weight: 850; }
+  @media (max-width: 820px) { .gallery-heading { align-items: flex-start; flex-direction: column; gap: var(--space-3); } .project-grid { grid-template-columns: 1fr; } .inspiration-callout { grid-template-columns: 1fr; } .inspiration-callout img { min-height: 0; aspect-ratio: 16 / 9; } .inspiration-callout div { padding: 0 var(--space-4) var(--space-4); } }
+</style>

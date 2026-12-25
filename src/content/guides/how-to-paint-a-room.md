@@ -16,7 +16,7 @@ supplies:
   - Drop cloths and painter's tape
   - Spackle, putty knife, and sanding sponge
   - Cleaning cloths, mild cleaner, and a stir stick
-related: [surface-preparation-before-painting, paint-finish-guide, how-to-use-a-paint-roller, how-many-coats-of-paint, room-painting-supply-checklist]
+related: [surface-preparation-before-painting, paint-finish-guide, how-to-use-a-paint-roller, room-painting-supply-checklist]
 featured: true
 recommendationSlots: [angled-cutting-brush, nine-inch-roller-frame, roller-extension-pole]
 ---

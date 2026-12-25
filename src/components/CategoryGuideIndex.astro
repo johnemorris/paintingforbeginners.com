@@ -1,0 +1,31 @@
+---
+import type { GuideEntry } from "../data/catalog";
+
+interface Props {
+  guides: GuideEntry[];
+  category: string;
+}
+
+const { guides, category } = Astro.props;
+const typeLabel = (guide: GuideEntry) => {
+  if (guide.data.resourceType === "project") return "Complete project";
+  if (guide.data.resourceType === "inspiration") return "Ideas & inspiration";
+  if (guide.data.resourceType === "printable") return "Printable";
+  return "Guide";
+};
+---
+<div class="category-guide-index" data-category-guide-index={category}>
+  <p class="guide-count"><strong>{guides.length}</strong> {guides.length === 1 ? "guide" : "guides"}</p>
+  <ul>{guides.map((guide) => <li><a href={`/${guide.id}/`}><span>{guide.data.title}</span><small>{typeLabel(guide)} · {guide.data.difficulty}</small></a></li>)}</ul>
+</div>
+
+<style>
+  .category-guide-index { margin-top: var(--space-4); }
+  .guide-count { margin-bottom: var(--space-2); color: var(--coral-dark); font-size: .76rem; font-weight: 850; letter-spacing: .07em; text-transform: uppercase; }
+  ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; margin: 0; padding: 1px; background: var(--line); list-style: none; }
+  li { min-width: 0; background: white; }
+  a { display: flex; min-height: 4.4rem; flex-direction: column; justify-content: center; gap: .2rem; padding: .75rem var(--space-3); color: var(--ink-strong); font-weight: 800; line-height: 1.35; text-decoration: none; }
+  a:hover { background: var(--blue-wash); color: var(--teal-dark); text-decoration: underline; }
+  small { color: var(--muted); font-size: .7rem; font-weight: 750; letter-spacing: .04em; text-transform: uppercase; }
+  @media (max-width: 660px) { ul { grid-template-columns: 1fr; } }
+</style>

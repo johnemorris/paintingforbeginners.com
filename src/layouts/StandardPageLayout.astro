@@ -8,9 +8,9 @@ const { title, description, eyebrow = "Painting for Beginners", noindex = false 
   <article class="narrow prose"><slot /></article>
 </BaseLayout>
 <style>
-  .page-hero { padding: var(--space-5) 0; background: var(--blue-wash); }
+  .page-hero { padding: var(--space-5) 0; background: var(--paper); border-bottom: 1px solid var(--line); }
   .page-hero .eyebrow { margin-top: var(--space-4); }
   .prose { padding-block: var(--space-5) var(--space-6); }
   .prose :global(li) { margin-bottom: .5rem; }
-  .prose :global(.notice) { padding: var(--space-3); border-left: 5px solid var(--ochre); background: #fff7dc; }
+  .prose :global(.notice) { padding: var(--space-3); border-left: 5px solid var(--ochre); background: var(--blue-wash); }
 </style>

@@ -1,0 +1,5 @@
+
+> paintingforbeginners-com@0.3.0 check:dev-routes
+> node scripts/check-dev-site.mjs
+
+Validated 73 development article routes, 7 category routes, related-guide destinations, breadcrumbs, Fun Projects, and the Article Library.

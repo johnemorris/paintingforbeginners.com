@@ -1,0 +1,26 @@
+{
+  "changedExistingFiles": [
+    "public/favicon.svg",
+    "scripts/check-built-site.mjs",
+    "src/components/ArticleHero.astro",
+    "src/components/DiagnosticProblemCard.astro",
+    "src/components/EditorialGuideCard.astro",
+    "src/components/Footer.astro",
+    "src/components/Header.astro",
+    "src/components/InThisGuide.astro",
+    "src/components/SectionActionBand.astro",
+    "src/components/SectionQuestionLinks.astro",
+    "src/components/SectionTopicCard.astro",
+    "src/layouts/GuideLayout.astro",
+    "src/layouts/SectionLandingLayout.astro",
+    "src/layouts/StandardPageLayout.astro",
+    "src/layouts/TopicLandingLayout.astro",
+    "src/pages/articles/index.astro",
+    "src/pages/fun-projects/index.astro",
+    "src/pages/index.astro",
+    "src/styles/global.css",
+    "src/styles/tokens.css"
+  ],
+  "unchangedPreexistingGuideCard": true,
+  "unchangedApprovedTutorial": true
+}

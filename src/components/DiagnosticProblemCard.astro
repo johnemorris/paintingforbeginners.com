@@ -7,7 +7,7 @@ const { label, guide, image } = Astro.props as { label: string; guide: Collectio
   <div><h3><a href={`/${guide.id}/`}>{label}</a></h3><p>{guide.data.description}</p><a class="problem-link" href={`/${guide.id}/`}>Diagnose the problem <span aria-hidden="true">→</span></a></div>
 </article>
 <style>
-  .problem-card { overflow: hidden; border-radius: var(--radius); background: white; box-shadow: var(--shadow-soft); }
+  .problem-card { overflow: hidden; border-radius: var(--radius); border: 1px solid var(--line); background: white; }
   .problem-image { overflow: hidden; }
   img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
   .problem-card > div { padding: var(--space-3); }
