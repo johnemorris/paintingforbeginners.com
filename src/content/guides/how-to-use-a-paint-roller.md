@@ -14,7 +14,7 @@ supplies:
   - Stir stick
   - Drop cloth
   - Extension pole if useful
-related: [how-to-choose-roller-nap, how-do-i-know-if-i-put-on-enough-paint, should-you-go-back-over-wet-paint, fix-roller-marks-and-patchy-paint, paint-brush-vs-roller]
+related: [how-to-choose-roller-nap, how-do-i-know-if-i-put-on-enough-paint, should-you-go-back-over-wet-paint, fix-roller-marks-and-patchy-paint]
 featured: true
 recommendationSlots: [nine-inch-roller-frame, roller-extension-pole]
 cardImage:

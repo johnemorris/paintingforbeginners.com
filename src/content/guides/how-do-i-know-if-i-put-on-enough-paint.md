@@ -8,7 +8,7 @@ totalTime: "Judge final coverage after drying"
 updated: 2026-08-26
 summary: "You have enough paint on the surface when the coat is wet and reasonably even and the applicator releases paint without being forced. Complete hiding may require another coat; piling on more wet paint creates runs rather than dependable coverage."
 supplies: [Paint product directions, Brush or roller suited to the coating, Good work light]
-related: [how-to-use-a-paint-roller, how-to-load-a-paint-brush, why-isnt-my-paint-covering-old-color, how-many-coats-of-paint, should-you-go-back-over-wet-paint]
+related: [how-to-use-a-paint-roller, how-to-load-a-paint-brush, how-many-coats-of-paint, should-you-go-back-over-wet-paint]
 featured: true
 cardImage:
   src: "/images/apply-paint/paint-amount-comparison.jpg"

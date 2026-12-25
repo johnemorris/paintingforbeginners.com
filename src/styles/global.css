@@ -1,36 +1,40 @@
 @import "./tokens.css";
 
 * { box-sizing: border-box; }
-html { color-scheme: light; scroll-behavior: smooth; }
-body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-body); line-height: 1.65; }
+html { color-scheme: light; scroll-behavior: smooth; scroll-padding-top: 7rem; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-body); line-height: 1.6; }
 img { display: block; max-width: 100%; }
 a { color: var(--teal-dark); text-underline-offset: 0.18em; }
-a:hover { color: var(--coral); }
+a:hover { color: var(--coral-dark); }
 button, input, textarea { font: inherit; }
-:focus-visible { outline: 3px solid var(--ochre); outline-offset: 3px; }
-.skip-link { position: fixed; z-index: 100; top: 0.5rem; left: 0.5rem; padding: 0.7rem 1rem; background: var(--ink); color: white; transform: translateY(-150%); }
+:focus-visible { outline: 3px solid var(--cobalt); outline-offset: 4px; }
+.skip-link { position: fixed; z-index: 200; top: 0.5rem; left: 0.5rem; padding: 0.7rem 1rem; background: var(--ink); color: white; transform: translateY(-150%); }
 .skip-link:focus { transform: translateY(0); }
 .wrap { width: min(var(--wide), calc(100% - 2rem)); margin-inline: auto; }
 .narrow { width: min(var(--content), calc(100% - 2rem)); margin-inline: auto; }
-.eyebrow { margin: 0 0 var(--space-2); color: var(--teal-dark); font-size: 0.78rem; font-weight: 800; letter-spacing: 0.11em; text-transform: uppercase; }
+.eyebrow { margin: 0 0 var(--space-2); color: var(--muted); font-size: 0.72rem; font-weight: 800; letter-spacing: 0.11em; text-transform: uppercase; }
 h1, h2, h3 { color: var(--ink-strong); line-height: 1.12; text-wrap: balance; }
-h1, h2 { font-family: var(--font-display); }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 800; }
 h1 { margin: 0; font-size: clamp(2.5rem, 7vw, 5.25rem); letter-spacing: -0.045em; }
 h2 { margin: var(--space-5) 0 var(--space-3); font-size: clamp(1.75rem, 4vw, 2.65rem); letter-spacing: -0.025em; }
 h3 { margin: var(--space-4) 0 var(--space-2); font-size: 1.25rem; }
 p, ul, ol { margin-block: 0 var(--space-3); }
-.button { display: inline-flex; min-height: 2.8rem; align-items: center; justify-content: center; padding: 0.7rem 1.05rem; border: 2px solid var(--teal-dark); border-radius: var(--radius-sm); background: var(--teal-dark); color: white; font-weight: 800; text-decoration: none; }
-.button:hover { background: var(--ink); border-color: var(--ink); color: white; }
+.button { display: inline-flex; min-height: 3.1rem; align-items: center; justify-content: center; padding: 0.8rem 1.4rem; border: 2px solid var(--cobalt); border-radius: 999px; background: var(--cobalt); color: white; font-size: .9rem; font-weight: 800; line-height: 1.35; text-decoration: none; text-align: center; }
+.button:hover { background: var(--cobalt-dark); border-color: var(--cobalt-dark); color: white; }
 .button span { margin-left: .35rem; }
 .button.secondary { background: transparent; color: var(--ink); }
 .button.secondary:hover { background: var(--ink); color: white; }
+.button.gold { background: var(--gold); border-color: var(--gold); color: var(--ink); }
+.button.gold:hover { background: var(--gold-light); border-color: var(--gold-light); }
 .section { padding-block: var(--space-6); }
 .section.tint { background: var(--blue-wash); }
 .lead { max-width: 45rem; color: var(--muted); font-size: clamp(1.08rem, 2vw, 1.28rem); }
 .card-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-3); }
-.card { display: flex; min-height: 100%; flex-direction: column; padding: var(--space-4); border-top: 5px solid var(--teal); background: white; box-shadow: 0 2px 0 rgb(20 50 66 / 0.08); }
+.card { display: flex; min-height: 100%; flex-direction: column; padding: var(--space-4); border: 1px solid var(--line); border-radius: var(--radius); background: white; }
 .card h3 { margin-top: 0; }
 .card p { color: var(--muted); }
 .card a { margin-top: auto; font-weight: 800; }
+:is(.site-footer, .pathway-panel, .start-grid, .action-section) a:focus-visible { outline-color: var(--gold-light); }
+body .library-controls input:focus-visible { outline-color: var(--gold); }
 @media (max-width: 780px) { .card-grid { grid-template-columns: 1fr; } .section { padding-block: var(--space-5); } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }

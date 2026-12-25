@@ -1,0 +1,127 @@
+
+> paintingforbeginners-com@0.3.0 prebuild
+> node scripts/generate-redirects.mjs
+
+Generated 15 redirects from the authoritative registry.
+
+> paintingforbeginners-com@0.3.0 build
+> astro build
+
+01:55:16 [vite] Re-optimizing dependencies because vite config has changed
+01:55:16 [content] Syncing content
+01:55:16 [content] Synced content
+01:55:16 [types] Generated 307ms
+01:55:16 [build] output: "static"
+01:55:16 [build] mode: "static"
+01:55:16 [build] directory: /Users/mojo/repos/projects/paintingforbeginners.com/dist/
+01:55:16 [build] Collecting build info...
+01:55:16 [build] ✓ Completed in 329ms.
+01:55:16 [build] Building static entrypoints...
+01:55:16 [vite] ✓ built in 234ms
+01:55:16 [vite] ✓ built in 179ms
+01:55:16 [build] Rearranging server assets...
+
+ generating static routes 
+01:55:16   ├─ /404.html (+14ms) 
+01:55:16   ├─ /about/index.html (+4ms) 
+01:55:16   ├─ /accessibility/index.html (+3ms) 
+01:55:16   ├─ /affiliate-disclosure/index.html (+1ms) 
+01:55:16   ├─ /apply-paint/index.html (+4ms) 
+01:55:16   ├─ /articles/index.html (+4ms) 
+01:55:16   ├─ /canvas-painting/index.html (+8ms) 
+01:55:16   ├─ /contact/index.html (+7ms) 
+01:55:16   ├─ /fun-projects/index.html (+6ms) 
+01:55:16   ├─ /furniture-projects/index.html (+4ms) 
+01:55:16   ├─ /home-painting/index.html (+2ms) 
+01:55:16   ├─ /painting-basics/plan-prepare/index.html (+2ms) 
+01:55:16   ├─ /painting-basics/index.html (+2ms) 
+01:55:16   ├─ /privacy/index.html (+1ms) 
+01:55:16   ├─ /robots.txt (+1ms) 
+01:55:16   ├─ /sitemap.xml (+1ms) 
+01:55:16   ├─ /status (+1ms) 
+01:55:16   ├─ /supplies-tools/index.html (+1ms) 
+01:55:16   ├─ /terms/index.html (+1ms) 
+01:55:16   ├─ /index.html (+2ms) 
+01:55:16   ├─ /acrylic-painting-for-beginners/index.html (+2ms) 
+01:55:16   ├─ /can-you-add-water-to-acrylic-paint/index.html (+1ms) 
+01:55:16   ├─ /can-you-paint-over-old-paint/index.html (+1ms) 
+01:55:16   ├─ /can-you-paint-veneer-furniture/index.html (+1ms) 
+01:55:16   ├─ /canvas-size-for-painting/index.html (+1ms) 
+01:55:16   ├─ /caulk-or-wood-filler-before-painting-trim/index.html (+1ms) 
+01:55:16   ├─ /color-wheel-for-beginners/index.html (+1ms) 
+01:55:16   ├─ /cut-in-before-or-after-rolling/index.html (+1ms) 
+01:55:16   ├─ /do-you-need-primer/index.html (+1ms) 
+01:55:16   ├─ /do-you-need-to-sand-before-painting/index.html (+1ms) 
+01:55:16   ├─ /fall-painting-ideas-for-beginners/index.html (+1ms) 
+01:55:16   ├─ /fix-roller-marks-and-patchy-paint/index.html (+1ms) 
+01:55:16   ├─ /how-do-i-know-if-i-put-on-enough-paint/index.html (+1ms) 
+01:55:16   ├─ /how-long-before-furniture-against-painted-wall/index.html (+1ms) 
+01:55:16   ├─ /how-many-coats-of-paint/index.html (+1ms) 
+01:55:16   ├─ /how-much-paint-do-i-need/index.html (+0ms) 
+01:55:16   ├─ /how-to-blend-acrylic-paint/index.html (+1ms) 
+01:55:16   ├─ /how-to-choose-roller-nap/index.html (+1ms) 
+01:55:16   ├─ /how-to-clean-paint-brushes-and-rollers/index.html (+1ms) 
+01:55:16   ├─ /how-to-cut-in-paint/index.html (+1ms) 
+01:55:16   ├─ /how-to-fix-brush-marks/index.html (+1ms) 
+01:55:16   ├─ /how-to-fix-larger-drywall-hole-before-painting/index.html (+1ms) 
+01:55:16   ├─ /how-to-fix-paint-drips-and-runs/index.html (+0ms) 
+01:55:16   ├─ /how-to-frame-a-painting-or-canvas/index.html (+1ms) 
+01:55:16   ├─ /how-to-hang-a-painting-or-canvas/index.html (+1ms) 
+01:55:16   ├─ /how-to-keep-a-wet-edge/index.html (+1ms) 
+01:55:16   ├─ /how-to-keep-acrylic-paint-from-drying-in-brushes/index.html (+1ms) 
+01:55:16   ├─ /how-to-keep-acrylic-paint-wet-on-palette/index.html (+4ms) 
+01:55:16   ├─ /how-to-load-a-paint-brush/index.html (+1ms) 
+01:55:16   ├─ /how-to-paint-a-ceiling/index.html (+1ms) 
+01:55:16   ├─ /how-to-paint-a-room/index.html (+1ms) 
+01:55:16   ├─ /how-to-paint-a-simple-landscape/index.html (+1ms) 
+01:55:16   ├─ /how-to-paint-an-interior-door/index.html (+1ms) 
+01:55:16   ├─ /how-to-paint-laminate-furniture/index.html (+1ms) 
+01:55:16   ├─ /how-to-paint-new-drywall/index.html (+1ms) 
+01:55:16   ├─ /how-to-paint-trim-and-baseboards/index.html (+1ms) 
+01:55:16   ├─ /how-to-paint-wood-furniture/index.html (+1ms) 
+01:55:16   ├─ /how-to-seal-an-acrylic-painting/index.html (+1ms) 
+01:55:16   ├─ /how-to-start-painting/index.html (+1ms) 
+01:55:16   ├─ /how-to-store-leftover-paint/index.html (+1ms) 
+01:55:16   ├─ /how-to-store-paint-brushes-and-rollers-between-coats/index.html (+1ms) 
+01:55:16   ├─ /how-to-use-a-paint-roller/index.html (+1ms) 
+01:55:16   ├─ /how-to-use-spray-paint-without-drips-runs-or-uneven-coverage/index.html (+0ms) 
+01:55:16   ├─ /how-wet-should-acrylic-paint-brush-be/index.html (+1ms) 
+01:55:16   ├─ /leaf-and-botanical-silhouette-painting/index.html (+1ms) 
+01:55:16   ├─ /limited-palette-still-life/index.html (+1ms) 
+01:55:16   ├─ /paint-and-primer-in-one-do-you-still-need-primer/index.html (+1ms) 
+01:55:16   ├─ /paint-brush-vs-roller/index.html (+1ms) 
+01:55:16   ├─ /paint-dry-recoat-cure-time/index.html (+0ms) 
+01:55:16   ├─ /paint-finish-guide/index.html (+7ms) 
+01:55:16   ├─ /painters-tape-basics/index.html (+1ms) 
+01:55:16   ├─ /painting-ideas-for-beginners/index.html (+1ms) 
+01:55:16   ├─ /painting-solid-oak-kitchen-cabinets/index.html (+1ms) 
+01:55:16   ├─ /painting-supplies-for-beginners/index.html (+1ms) 
+01:55:16   ├─ /patch-nail-holes-and-small-drywall-damage/index.html (+1ms) 
+01:55:16   ├─ /pumpkin-painting-for-beginners/index.html (+1ms) 
+01:55:16   ├─ /reusable-seasonal-sign/index.html (+1ms) 
+01:55:16   ├─ /room-painting-supply-checklist/index.html (+1ms) 
+01:55:16   ├─ /should-you-clean-walls-before-painting/index.html (+1ms) 
+01:55:16   ├─ /should-you-go-back-over-wet-paint/index.html (+1ms) 
+01:55:16   ├─ /should-you-sand-between-coats-of-paint/index.html (+1ms) 
+01:55:16   ├─ /stencil-painting-for-beginners/index.html (+1ms) 
+01:55:16   ├─ /surface-preparation-before-painting/index.html (+0ms) 
+01:55:16   ├─ /what-gaps-should-you-caulk-before-painting/index.html (+0ms) 
+01:55:16   ├─ /what-is-gesso-and-do-you-need-it-before-painting/index.html (+0ms) 
+01:55:16   ├─ /what-is-painting/index.html (+1ms) 
+01:55:16   ├─ /why-do-acrylic-colors-turn-muddy/index.html (+1ms) 
+01:55:16   ├─ /why-do-cut-in-edges-look-different/index.html (+1ms) 
+01:55:16   ├─ /why-does-paint-look-shiny-or-dull-in-spots/index.html (+1ms) 
+01:55:16   ├─ /why-does-touch-up-paint-show/index.html (+0ms) 
+01:55:16   ├─ /why-is-my-paint-roller-splattering/index.html (+1ms) 
+01:55:16   ├─ /why-is-paint-peeling-or-bubbling/index.html (+1ms) 
+01:55:16   ├─ /why-isnt-my-paint-covering-old-color/index.html (+0ms) 
+01:55:16 ✓ Completed in 173ms.
+
+01:55:16 [build] ✓ Completed in 602ms.
+01:55:16 [build] 90 page(s) built in 955ms
+01:55:16 [build] Complete!
+
+> paintingforbeginners-com@0.3.0 postbuild
+> node scripts/check-built-site.mjs
+
+Validated 90 HTML pages, 73 discoverable guide paths, internal links, and 15 redirect targets.

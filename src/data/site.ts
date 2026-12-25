@@ -32,7 +32,7 @@ export const categories = {
     topics: [],
   },
   furniture: {
-    title: "Furniture & Projects",
+    title: "Furniture & DIY",
     href: "/furniture-projects/",
     eyebrow: "Give useful things another life",
     description: "Beginner-friendly help for identifying the surface, preparing it properly, choosing a compatible coating, and letting the finish become durable.",
@@ -49,6 +49,16 @@ export const categories = {
     introHeading: "Your first canvas is practice, not a test",
     intro: "Begin with a small surface and a few colors. Learn broad shapes before detail, use acrylic's drying time to correct layers, and finish enough paintings to notice what you enjoy.",
     startHere: "acrylic-painting-for-beginners",
+    topics: [],
+  },
+  fun: {
+    title: "Fun Projects",
+    href: "/fun-projects/",
+    eyebrow: "Make something creative",
+    description: "Approachable seasonal, decorative, and skill-building painting projects that lead to real instructions instead of stopping at inspiration.",
+    introHeading: "Choose one project you can finish",
+    intro: "Start with a complete tutorial, keep the materials manageable, and use each project to practice one clear skill such as layering, stenciling, or working around a shaped surface.",
+    startHere: "pumpkin-painting-for-beginners",
     topics: [],
   },
   supplies: {
@@ -79,9 +89,13 @@ export type NavigationKey = CategoryKey | "articles";
 export const navigation = [
   { key: "basics", href: "/painting-basics/", label: "Painting Basics" },
   { key: "home", href: "/home-painting/", label: "Home Painting" },
-  { key: "furniture", href: "/furniture-projects/", label: "Furniture & Projects" },
+  { key: "furniture", href: "/furniture-projects/", label: "Furniture & DIY" },
+  { key: "canvas", href: "/canvas-painting/", label: "Canvas Painting" },
+  { key: "fun", href: "/fun-projects/", label: "Fun Projects" },
   { key: "supplies", href: "/supplies-tools/", label: "Supplies & Tools" },
   { key: "apply", href: "/apply-paint/", label: "Apply Paint" },
-  { key: "canvas", href: "/canvas-painting/", label: "Canvas Painting" },
+] as const satisfies readonly { key: CategoryKey; href: string; label: string }[];
+
+export const secondaryNavigation = [
   { key: "articles", href: "/articles/", label: "Article Library" },
-] as const satisfies readonly { key: NavigationKey; href: string; label: string }[];
+] as const satisfies readonly { key: Exclude<NavigationKey, CategoryKey>; href: string; label: string }[];

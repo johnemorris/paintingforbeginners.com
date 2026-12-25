@@ -1,0 +1,202 @@
+[
+  {
+    "width": 1440,
+    "menu": "pass",
+    "search": "pass",
+    "homepageSearch": "pass",
+    "libraryFilters": "pass",
+    "keyboardRadioNavigation": "pass",
+    "emptyState": "pass",
+    "pumpkin": {
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "figure": {
+        "x": 60,
+        "y": 4188.96875,
+        "width": 736,
+        "height": 592.453125,
+        "top": 4188.96875,
+        "right": 796,
+        "bottom": 4781.421875,
+        "left": 60
+      }
+    },
+    "tutorialColumns": 2,
+    "sixStages": "pass"
+  },
+  {
+    "width": 1024,
+    "menu": "pass",
+    "search": "pass",
+    "homepageSearch": "pass",
+    "libraryFilters": "pass",
+    "keyboardRadioNavigation": "pass",
+    "emptyState": "pass",
+    "pumpkin": {
+      "viewport": 1024,
+      "documentWidth": 1024,
+      "figure": {
+        "x": 16,
+        "y": 4619.75,
+        "width": 736,
+        "height": 592.453125,
+        "top": 4619.75,
+        "right": 752,
+        "bottom": 5212.203125,
+        "left": 16
+      }
+    },
+    "tutorialColumns": 2,
+    "sixStages": "pass"
+  },
+  {
+    "width": 832,
+    "menu": "pass",
+    "search": "pass",
+    "homepageSearch": "pass",
+    "libraryFilters": "pass",
+    "keyboardRadioNavigation": "pass",
+    "emptyState": "pass",
+    "pumpkin": {
+      "viewport": 832,
+      "documentWidth": 832,
+      "figure": {
+        "x": 16,
+        "y": 4763.984375,
+        "width": 736,
+        "height": 592.453125,
+        "top": 4763.984375,
+        "right": 752,
+        "bottom": 5356.4375,
+        "left": 16
+      }
+    },
+    "tutorialColumns": 2,
+    "sixStages": "pass"
+  },
+  {
+    "width": 820,
+    "menu": "pass",
+    "search": "pass",
+    "homepageSearch": "pass",
+    "libraryFilters": "pass",
+    "keyboardRadioNavigation": "pass",
+    "emptyState": "pass",
+    "pumpkin": {
+      "viewport": 820,
+      "documentWidth": 820,
+      "figure": {
+        "x": 16,
+        "y": 4757.9375,
+        "width": 736,
+        "height": 592.453125,
+        "top": 4757.9375,
+        "right": 752,
+        "bottom": 5350.390625,
+        "left": 16
+      }
+    },
+    "tutorialColumns": 1,
+    "sixStages": "pass"
+  },
+  {
+    "width": 768,
+    "menu": "pass",
+    "search": "pass",
+    "homepageSearch": "pass",
+    "libraryFilters": "pass",
+    "keyboardRadioNavigation": "pass",
+    "emptyState": "pass",
+    "pumpkin": {
+      "viewport": 768,
+      "documentWidth": 768,
+      "figure": {
+        "x": 16,
+        "y": 4757.625,
+        "width": 736,
+        "height": 586.046875,
+        "top": 4757.625,
+        "right": 752,
+        "bottom": 5343.671875,
+        "left": 16
+      }
+    },
+    "tutorialColumns": 1,
+    "sixStages": "pass"
+  },
+  {
+    "width": 620,
+    "menu": "pass",
+    "search": "pass",
+    "homepageSearch": "pass",
+    "libraryFilters": "pass",
+    "keyboardRadioNavigation": "pass",
+    "emptyState": "pass",
+    "pumpkin": {
+      "viewport": 620,
+      "documentWidth": 620,
+      "figure": {
+        "x": 16,
+        "y": 4919.890625,
+        "width": 588,
+        "height": 482.453125,
+        "top": 4919.890625,
+        "right": 604,
+        "bottom": 5402.34375,
+        "left": 16
+      }
+    },
+    "tutorialColumns": 1,
+    "sixStages": "pass"
+  },
+  {
+    "width": 390,
+    "menu": "pass",
+    "search": "pass",
+    "homepageSearch": "pass",
+    "libraryFilters": "pass",
+    "keyboardRadioNavigation": "pass",
+    "emptyState": "pass",
+    "pumpkin": {
+      "viewport": 390,
+      "documentWidth": 390,
+      "figure": {
+        "x": 16,
+        "y": 5938.609375,
+        "width": 358,
+        "height": 340.484375,
+        "top": 5938.609375,
+        "right": 374,
+        "bottom": 6279.09375,
+        "left": 16
+      }
+    },
+    "tutorialColumns": 1,
+    "sixStages": "pass"
+  },
+  {
+    "width": 320,
+    "menu": "pass",
+    "search": "pass",
+    "homepageSearch": "pass",
+    "libraryFilters": "pass",
+    "keyboardRadioNavigation": "pass",
+    "emptyState": "pass",
+    "pumpkin": {
+      "viewport": 320,
+      "documentWidth": 320,
+      "figure": {
+        "x": 16,
+        "y": 6886.15625,
+        "width": 288,
+        "height": 310.515625,
+        "top": 6886.15625,
+        "right": 304,
+        "bottom": 7196.671875,
+        "left": 16
+      }
+    },
+    "tutorialColumns": 1,
+    "sixStages": "pass"
+  }
+]
